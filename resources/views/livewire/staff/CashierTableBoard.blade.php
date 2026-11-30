@@ -344,11 +344,15 @@
         <div
             x-data="{
                 scanner: null,
+                invertScanner: null,
+                invertTimer: null,
+                scanLocked: false,
                 cameraActive: false,
                 cameraError: null,
                 initScanner() {
                     this.cameraError = null;
                     this.cameraActive = false;
+                    this.scanLocked = false;
                     if (typeof Html5Qrcode === 'undefined') {
                         this.cameraError = 'Pemindai kamera belum terpasang sempurna.';
                         return;
@@ -357,8 +361,55 @@
                         this.startScanning();
                     });
                 },
+                startInvertFallback(handleDecoded) {
+                    if (this.invertTimer) clearInterval(this.invertTimer);
+                    try {
+                        if (!this.invertScanner) {
+                            const formats = typeof Html5QrcodeSupportedFormats !== 'undefined' ? [Html5QrcodeSupportedFormats.QR_CODE] : undefined;
+                            this.invertScanner = new Html5Qrcode('qr-inverted-helper', { verbose: false, formatsToSupport: formats });
+                        }
+                    } catch (e) {
+                        return;
+                    }
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    let busy = false;
+
+                    this.invertTimer = setInterval(() => {
+                        if (!this.cameraActive || this.scanLocked || busy) return;
+                        const video = document.querySelector('#qr-camera-stream video');
+                        if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+
+                        busy = true;
+                        const w = Math.min(video.videoWidth, 640);
+                        const h = Math.round(video.videoHeight * (w / video.videoWidth));
+                        canvas.width = w;
+                        canvas.height = h;
+                        ctx.filter = 'invert(1) contrast(1.25)';
+                        ctx.drawImage(video, 0, 0, w, h);
+
+                        canvas.toBlob((blob) => {
+                            if (!blob || this.scanLocked || !this.cameraActive) {
+                                busy = false;
+                                return;
+                            }
+                            const file = new File([blob], 'qr-inv.png', { type: 'image/png' });
+                            this.invertScanner.scanFile(file, false)
+                                .then((decodedText) => {
+                                    busy = false;
+                                    if (decodedText && !this.scanLocked) {
+                                        handleDecoded(decodedText);
+                                    }
+                                })
+                                .catch(() => {
+                                    busy = false;
+                                });
+                        }, 'image/png');
+                    }, 550);
+                },
                 startScanning() {
                     this.cameraError = null;
+                    this.scanLocked = false;
                     try {
                         if (this.scanner) {
                             try {
@@ -370,69 +421,64 @@
                             } catch (e) {}
                         }
 
+                        const formats = typeof Html5QrcodeSupportedFormats !== 'undefined' ? [Html5QrcodeSupportedFormats.QR_CODE] : undefined;
                         this.scanner = new Html5Qrcode('qr-camera-stream', {
                             verbose: false,
+                            formatsToSupport: formats,
                             experimentalFeatures: {
                                 useBarCodeDetectorIfSupported: true
                             }
                         });
 
                         const config = {
-                            fps: 20,
-                            qrbox: (w, h) => {
-                                const min = Math.min(w, h);
-                                return { width: Math.floor(min * 0.82), height: Math.floor(min * 0.82) };
-                            }
+                            fps: 15,
+                            disableFlip: false
                         };
 
                         const handleDecoded = (decodedText) => {
+                            if (this.scanLocked) return;
+                            this.scanLocked = true;
                             if (navigator.vibrate) navigator.vibrate(50);
                             this.stopScanning();
                             $wire.handleScannedTicket(decodedText);
                         };
 
-                        if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
-                            Html5Qrcode.getCameras().then(devices => {
-                                if (!devices || devices.length === 0) {
-                                    this.cameraError = 'Tidak ada kamera yang terdeteksi.';
-                                    this.cameraActive = false;
-                                    return;
-                                }
+                        const onStarted = () => {
+                            this.cameraActive = true;
+                            this.cameraError = null;
+                            this.startInvertFallback(handleDecoded);
+                        };
 
-                                let backCam = devices.find(d => /back|rear|environment/i.test(d.label));
-                                let selectedCam = backCam ? { deviceId: { exact: backCam.id } } : { deviceId: { exact: devices[0].id } };
+                        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                            this.scanner.start({ facingMode: 'environment' }, config, handleDecoded, () => {})
+                                .then(onStarted)
+                                .catch(() => {
+                                    Html5Qrcode.getCameras().then(devices => {
+                                        if (!devices || devices.length === 0) {
+                                            this.cameraError = 'Tidak ada kamera yang terdeteksi.';
+                                            this.cameraActive = false;
+                                            return;
+                                        }
+                                        let backCam = devices.find(d => /back|rear|environment/i.test(d.label));
+                                        let selectedCam = backCam ? { deviceId: { exact: backCam.id } } : { deviceId: { exact: devices[0].id } };
 
-                                this.scanner.start(selectedCam, config, handleDecoded, () => {})
-                                    .then(() => {
-                                        this.cameraActive = true;
-                                        this.cameraError = null;
-                                    })
-                                    .catch(err => {
-                                        console.warn('Gagal start kamera spesifik, coba fallback...', err);
-                                        this.scanner.start({ facingMode: 'user' }, config, handleDecoded, () => {})
-                                            .then(() => {
-                                                this.cameraActive = true;
-                                                this.cameraError = null;
-                                            })
-                                            .catch(fallbackErr => {
-                                                console.error('Kamera gagal dibuka:', fallbackErr);
-                                                this.cameraError = 'Izin kamera ditolak atau kamera sedang digunakan aplikasi lain.';
-                                                this.cameraActive = false;
+                                        this.scanner.start(selectedCam, config, handleDecoded, () => {})
+                                            .then(onStarted)
+                                            .catch(() => {
+                                                this.scanner.start({ facingMode: 'user' }, config, handleDecoded, () => {})
+                                                    .then(onStarted)
+                                                    .catch(fallbackErr => {
+                                                        console.error('Kamera gagal dibuka:', fallbackErr);
+                                                        this.cameraError = 'Izin kamera ditolak atau kamera sedang digunakan aplikasi lain.';
+                                                        this.cameraActive = false;
+                                                    });
                                             });
-                                    });
-                            }).catch(err => {
-                                console.warn('Gagal getCameras, coba generic...', err);
-                                this.scanner.start({ facingMode: 'user' }, config, handleDecoded, () => {})
-                                    .then(() => {
-                                        this.cameraActive = true;
-                                        this.cameraError = null;
-                                    })
-                                    .catch(genericErr => {
-                                        console.error(genericErr);
+                                    }).catch(err => {
+                                        console.warn('Gagal getCameras:', err);
                                         this.cameraError = 'Izin kamera belum aktif. Gunakan input kode manual.';
                                         this.cameraActive = false;
                                     });
-                            });
+                                });
                         } else {
                             this.cameraError = 'Browser tidak mendukung akses kamera langsung.';
                             this.cameraActive = false;
@@ -444,6 +490,10 @@
                     }
                 },
                 stopScanning() {
+                    if (this.invertTimer) {
+                        clearInterval(this.invertTimer);
+                        this.invertTimer = null;
+                    }
                     if (this.scanner) {
                         try {
                             if (this.scanner.isScanning) {
@@ -495,6 +545,7 @@
                 {{-- Camera Viewfinder Frame --}}
                 <div wire:ignore class="relative w-full aspect-square max-h-72 bg-slate-950 rounded-2xl overflow-hidden flex items-center justify-center shadow-lg ring-1 ring-black/5">
                     <div wire:ignore id="qr-camera-stream" class="w-full h-full"></div>
+                    <div wire:ignore id="qr-inverted-helper" class="hidden"></div>
 
                     {{-- Scanner Target Reticle (4 Corner Accents) --}}
                     <div class="absolute inset-5 pointer-events-none z-10 flex flex-col justify-between">

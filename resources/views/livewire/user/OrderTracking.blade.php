@@ -384,8 +384,16 @@
                                         Tunjukkan kode pesanan <strong class="font-mono">#{{ $orderCode }}</strong> ke kasir di counter depan untuk menyelesaikan transaksi.
                                     </p>
                                     @if ($cashQrUrl)
-                                        <div class="w-32 h-32 mx-auto bg-white p-2 rounded-xl border border-amber-200 mt-2">
-                                            <img src="{{ $cashQrUrl }}" alt="Cash QR" class="w-full h-full object-contain" />
+                                        <div
+                                            class="w-44 h-44 mx-auto bg-white p-3 rounded-2xl border-2 border-slate-900 mt-2 flex items-center justify-center overflow-hidden"
+                                            style="color-scheme: only light; background-color: #ffffff !important; filter: none !important;"
+                                        >
+                                            <img
+                                                src="{{ $cashQrUrl }}"
+                                                alt="Cash QR"
+                                                class="w-full h-full object-contain"
+                                                style="filter: none !important; background-color: #ffffff !important;"
+                                            />
                                         </div>
                                     @endif
                                 </div>

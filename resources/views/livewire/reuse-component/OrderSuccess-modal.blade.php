@@ -258,11 +258,15 @@
 
                         {{-- QR Code Image for Cash Ticket --}}
                         @if ($placedCashQrUrl)
-                            <div class="w-48 sm:w-56 h-48 sm:h-56 mx-auto bg-white p-2 border-2 border-slate-900 rounded-2xl flex items-center justify-center shadow-xs overflow-hidden">
+                            <div
+                                class="w-48 sm:w-56 h-48 sm:h-56 mx-auto bg-white p-3 border-2 border-slate-900 rounded-2xl flex items-center justify-center shadow-xs overflow-hidden"
+                                style="color-scheme: only light; background-color: #ffffff !important; filter: none !important;"
+                            >
                                 <img
                                     src="{{ $placedCashQrUrl }}"
                                     alt="Tiket Bayar Kasir - {{ $placedOrderCode }}"
                                     class="w-full h-full object-contain select-none"
+                                    style="filter: none !important; background-color: #ffffff !important;"
                                 />
                             </div>
                         @else
