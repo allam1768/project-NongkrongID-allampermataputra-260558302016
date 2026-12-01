@@ -108,7 +108,7 @@
             </div>
 
             {{-- Mobile Cart Trigger (Visible on < lg) --}}
-            <button type="button" wire:click="openCart" title="Lihat Keranjang Pesanan" class="relative p-1 text-slate-700 select-none shrink-0">
+            <button type="button" wire:click="openCart" title="Lihat Keranjang Pesanan" class="relative w-10 h-10 sm:w-auto sm:h-auto sm:p-1 flex items-center justify-center text-slate-700 select-none shrink-0">
                 <x-icon name="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6" />
 
                 @if ($cartCount > 0)
@@ -141,7 +141,7 @@
     {{-- 2. SPLIT CONTENT LAYOUT (Left: Catalog, Right: 360px Sticky Cart) --}}
     <div class="flex-1 flex overflow-hidden bg-[#F8FAFC] w-full max-w-full">
         {{-- LEFT MAIN SCROLLABLE CATALOG --}}
-        <main class="flex-1 min-w-0 overflow-y-auto px-3.5 sm:px-8 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5 max-w-full">
+        <main class="flex-1 min-w-0 overflow-y-auto px-3.5 sm:px-8 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5 max-w-full {{ $cartCount > 0 ? 'pb-24 lg:pb-6' : '' }}">
             {{-- ACTIVE ORDER HERO CARD (Sesuai Mockup progres.svg - Fully Responsive) --}}
             @if ($latestActiveOrder)
                 <div @class([
@@ -251,12 +251,12 @@
                     @endif
 
                     {{-- 3. Right Side: Action Buttons --}}
-                    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 w-full xl:w-auto justify-end pt-2 xl:pt-0 border-t xl:border-t-0 border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 shrink-0 w-full xl:w-auto justify-end pt-2 xl:pt-0 border-t xl:border-t-0 border-slate-100">
                         @if (! $latestActiveOrder->isPaid())
                             <button
                                 type="button"
                                 wire:click="reopenOrderSuccess('{{ $latestActiveOrder->order_code }}')"
-                                class="flex-1 sm:flex-initial px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-full transition active:scale-95 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
+                                class="w-full sm:w-auto sm:flex-initial min-h-10 sm:min-h-0 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-full transition active:scale-95 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
                             >
                                 <x-icon name="qrcode" class="w-4 h-4 text-white" />
                                 <span>Buka Tiket Bayar</span>
@@ -266,7 +266,7 @@
                         <a
                             href="{{ route('order.tracking', ['code' => $latestActiveOrder->order_code]) }}"
                             wire:navigate
-                            class="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 bg-brand-blue hover:bg-[#003da1] text-white font-black text-xs sm:text-[13px] rounded-full transition active:scale-95 flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
+                            class="w-full sm:w-auto min-h-10 sm:min-h-0 px-5 sm:px-6 py-2.5 sm:py-3 bg-brand-blue hover:bg-[#003da1] text-white font-black text-xs sm:text-[13px] rounded-full transition active:scale-95 flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
                         >
                             <span>Pantau Live Tracking</span>
                             <x-icon name="arrow-right" class="w-4 h-4 text-white" />
@@ -388,7 +388,7 @@
                                             Pilih
                                         </button>
                                         <button type="button" wire:click="quickAddToCart({{ $menu->id }})"
-                                            class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-brand-blue hover:bg-[#003da1] text-white flex items-center justify-center font-black text-xs sm:text-sm shadow-xs active:scale-90 transition-all cursor-pointer"
+                                            class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-brand-blue hover:bg-[#003da1] text-white flex items-center justify-center font-black text-sm shadow-xs active:scale-90 transition-all cursor-pointer"
                                             title="Tambah Cepat ke Keranjang">
                                             +
                                         </button>
@@ -606,7 +606,7 @@
     <div x-show="toast" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2"
         x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="ease-in duration-200"
         x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2" x-cloak
-        class="fixed top-5 right-5 z-60 max-w-sm bg-slate-900 text-white text-xs px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 pointer-events-none">
+        class="fixed top-4 inset-x-4 sm:inset-x-auto sm:top-5 sm:right-5 z-60 sm:max-w-sm bg-slate-900 text-white text-xs px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 pointer-events-none">
         <x-icon name="check" class="w-4 h-4 text-emerald-400" />
         <span x-text="toastMsg" class="font-medium"></span>
     </div>

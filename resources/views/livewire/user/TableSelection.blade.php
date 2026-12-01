@@ -333,7 +333,7 @@
                             <button
                                 type="button"
                                 wire:click="quickFillTable('{{ $t->table_number }}')"
-                                class="px-3 py-1 rounded-full bg-slate-50 hover:bg-brand-blue hover:text-white text-brand-blue text-[11px] font-semibold border border-slate-200 transition-colors cursor-pointer select-none"
+                                class="px-3.5 py-2 sm:px-3 sm:py-1 rounded-full bg-slate-50 hover:bg-brand-blue hover:text-white text-brand-blue text-[11px] font-semibold border border-slate-200 transition-colors cursor-pointer select-none"
                                 title="Pilih Meja {{ $t->table_number }}"
                             >
                                 Meja {{ $t->table_number }}
@@ -359,7 +359,7 @@
         >
             <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
 
-            <div class="relative w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 z-10 text-center font-poppins">
+            <div class="relative w-full max-w-sm bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-100 z-10 text-center font-poppins max-h-[92dvh] overflow-y-auto">
                 <div class="w-14 h-14 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
                     <x-icon name="check" class="w-7 h-7 text-emerald-600" />
                 </div>
@@ -398,13 +398,13 @@
                         <button
                             type="button"
                             wire:click="resetTable"
-                            class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+                            class="flex-1 min-h-11 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
                         >
                             Ganti Meja
                         </button>
                         <button
                             type="submit"
-                            class="flex-1 py-2.5 rounded-xl bg-brand-blue hover:bg-[#003da1] text-white text-xs font-bold transition shadow-md shadow-brand-blue/25 cursor-pointer"
+                            class="flex-1 min-h-11 py-2.5 rounded-xl bg-brand-blue hover:bg-[#003da1] text-white text-xs font-bold transition shadow-md shadow-brand-blue/25 cursor-pointer"
                         >
                             Lanjut Pesan
                         </button>

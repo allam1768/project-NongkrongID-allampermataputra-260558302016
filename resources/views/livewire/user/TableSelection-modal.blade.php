@@ -137,12 +137,12 @@
         x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200"
         x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
         x-transition:leave-end="opacity-0 translate-y-full sm:translate-y-0 sm:scale-95"
-        class="relative w-full max-w-none sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl rounded-b-none sm:rounded-b-3xl pt-5 sm:pt-6 pb-6 px-5 sm:px-6 shadow-2xl sm:shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] border-t border-slate-100 sm:border sm:border-slate-100/50 z-10 transition-all select-auto max-h-[92vh] overflow-y-auto"
+        class="relative w-full max-w-none sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl rounded-b-none sm:rounded-b-3xl pt-5 sm:pt-6 pb-6 px-5 sm:px-6 shadow-2xl sm:shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] border-t border-slate-100 sm:border sm:border-slate-100/50 z-10 transition-all select-auto max-h-[92dvh] overflow-y-auto"
         @click.stop>
 
         {{-- Close Button (Hover effect merah hanya pada sm:) --}}
         <button type="button" @click="attemptExit()"
-            class="absolute top-5 right-5 p-2 rounded-full active:scale-90 transition-all cursor-pointer focus:outline-none z-20 text-slate-400 hover:text-slate-700 hover:bg-slate-100 sm:hover:text-red-500 sm:hover:bg-red-50"
+            class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center rounded-full active:scale-90 transition-all cursor-pointer focus:outline-none z-20 text-slate-400 hover:text-slate-700 hover:bg-slate-100 sm:hover:text-red-500 sm:hover:bg-red-50"
             title="Tutup" aria-label="Tutup">
             <svg class="w-5 h-5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                 stroke-linecap="round" stroke-linejoin="round">

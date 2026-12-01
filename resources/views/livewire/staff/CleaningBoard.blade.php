@@ -11,7 +11,7 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 translate-y-2"
-            class="fixed top-4 right-4 z-50 flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
+            class="fixed top-4 inset-x-4 sm:inset-x-auto sm:right-4 z-50 sm:max-w-sm flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
         >
             <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
             <span>{{ $toastMessage }}</span>
@@ -115,15 +115,15 @@
         {{-- 4 Stat Metric Cards (Clean, Solid, No Gradients) --}}
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {{-- Card 1: Perlu Dibersihkan --}}
-            <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 {{ $this->dirty_count > 0 ? 'border-slate-900 shadow-xs' : 'border-slate-200 shadow-2xs' }} flex flex-col justify-between transition">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Perlu Dibersihkan</span>
-                    <div class="w-8 h-8 rounded-xl {{ $this->dirty_count > 0 ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 border border-slate-200' }} flex items-center justify-center">
+            <div class="p-3.5 sm:p-5 rounded-3xl bg-white border-2 {{ $this->dirty_count > 0 ? 'border-slate-900 shadow-xs' : 'border-slate-200 shadow-2xs' }} flex flex-col justify-between transition">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 leading-tight">Perlu Dibersihkan</span>
+                    <div class="w-8 h-8 rounded-xl {{ $this->dirty_count > 0 ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 border border-slate-200' }} flex items-center justify-center shrink-0">
                         <x-icon name="brush" class="w-4 h-4 text-current" />
                     </div>
                 </div>
                 <div class="mt-3 flex items-baseline gap-2">
-                    <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->dirty_count }}</span>
+                    <span class="text-2xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->dirty_count }}</span>
                     <span class="text-xs font-bold text-slate-400">Meja</span>
                 </div>
                 <div class="mt-2 text-[11px] font-bold {{ $this->dirty_count > 0 ? 'text-slate-900' : 'text-slate-500' }}">
@@ -132,15 +132,15 @@
             </div>
 
             {{-- Card 2: Bersih & Kosong --}}
-            <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-2xs flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Bersih & Kosong</span>
-                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center">
+            <div class="p-3.5 sm:p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-2xs flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 leading-tight">Bersih & Kosong</span>
+                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0">
                         <x-icon name="check" class="w-4 h-4 text-slate-700" />
                     </div>
                 </div>
                 <div class="mt-3 flex items-baseline gap-2">
-                    <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->available_count }}</span>
+                    <span class="text-2xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->available_count }}</span>
                     <span class="text-xs font-bold text-slate-400">Meja</span>
                 </div>
                 <div class="mt-2 text-[11px] text-slate-500 font-medium">
@@ -149,15 +149,15 @@
             </div>
 
             {{-- Card 3: Sedang Terisi --}}
-            <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-2xs flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Sedang Terisi</span>
-                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center">
+            <div class="p-3.5 sm:p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-2xs flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 leading-tight">Sedang Terisi</span>
+                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0">
                         <x-icon name="user" class="w-4 h-4 text-slate-700" />
                     </div>
                 </div>
                 <div class="mt-3 flex items-baseline gap-2">
-                    <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->occupied_count }}</span>
+                    <span class="text-2xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->occupied_count }}</span>
                     <span class="text-xs font-bold text-slate-400">Meja</span>
                 </div>
                 <div class="mt-2 text-[11px] text-slate-500 font-medium">
@@ -166,15 +166,15 @@
             </div>
 
             {{-- Card 4: Total Meja --}}
-            <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-2xs flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Total Meja Kafe</span>
-                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center">
+            <div class="p-3.5 sm:p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-2xs flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 leading-tight">Total Meja Kafe</span>
+                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0">
                         <x-icon name="coffee" class="w-4 h-4 text-slate-700" />
                     </div>
                 </div>
                 <div class="mt-3 flex items-baseline gap-2">
-                    <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->total_count }}</span>
+                    <span class="text-2xl sm:text-4xl font-black text-slate-900 font-mono leading-none">{{ $this->total_count }}</span>
                     <span class="text-xs font-bold text-slate-400">Meja</span>
                 </div>
                 <div class="mt-2 text-[11px] text-slate-500 font-medium">
@@ -244,13 +244,13 @@
                     $latestOrder = $tbl->orders->first();
                 @endphp
 
-                <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 {{ $isDirty ? 'border-slate-900 shadow-sm' : 'border-slate-200 hover:border-slate-300 shadow-2xs' }} transition relative flex flex-col justify-between">
+                <div class="p-4 sm:p-6 rounded-3xl bg-white border-2 {{ $isDirty ? 'border-slate-900 shadow-sm' : 'border-slate-200 hover:border-slate-300 shadow-2xs' }} transition relative flex flex-col justify-between">
                     <div>
                         {{-- Top Header Card: Table Number & Status Pill --}}
-                        <div class="flex items-start justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
-                            <div>
+                        <div class="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3 mb-4 pb-4 border-b border-slate-100">
+                            <div class="min-w-0">
                                 <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-0.5">Meja Kafe</span>
-                                <h3 class="text-3xl font-black text-slate-900 font-mono tracking-tight leading-none">
+                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 font-mono tracking-tight leading-none">
                                     MEJA {{ $tbl->table_number }}
                                 </h3>
                                 <div class="flex items-center gap-1.5 mt-1.5 text-xs text-slate-500 font-semibold">
@@ -331,20 +331,20 @@
                             </button>
                         @elseif ($isOccupied)
                             {{-- Occupied: Guest Left -> Mark Dirty or Clear --}}
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                                 <button
                                     type="button"
                                     wire:click="markDirty({{ $tbl->id }})"
-                                    class="flex-1 h-11 px-3 rounded-2xl bg-slate-900 hover:bg-black text-white font-bold text-xs transition shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
+                                    class="flex-1 min-h-11 py-2 px-3 rounded-2xl bg-slate-900 hover:bg-black text-white font-bold text-xs transition shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 whitespace-nowrap"
                                     title="Tamu telah pergi, tandai meja kotor"
                                 >
-                                    <x-icon name="brush" class="w-3.5 h-3.5 text-white" />
+                                    <x-icon name="brush" class="w-3.5 h-3.5 text-white shrink-0" />
                                     <span>Tamu Selesai (Kotor)</span>
                                 </button>
                                 <button
                                     type="button"
                                     wire:click="markCleaned({{ $tbl->id }})"
-                                    class="h-11 px-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer active:scale-98"
+                                    class="min-h-11 py-2 px-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer active:scale-98 shrink-0"
                                     title="Langsung kosongkan jika meja sudah bersih"
                                 >
                                     Kosongkan
@@ -377,7 +377,7 @@
     {{-- Logout Confirmation Modal --}}
     @if ($showLogoutModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 max-h-[92dvh] overflow-y-auto">
                 <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center mx-auto">
                     <x-icon name="alert-circle" class="w-6 h-6 text-slate-800" />
                 </div>

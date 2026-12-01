@@ -12,15 +12,15 @@
         ></div>
 
         <div
-            class="relative w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 z-10 max-h-[92vh] overflow-y-auto"
+            class="relative w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl border border-slate-100 z-10 max-h-[92dvh] overflow-y-auto"
             @click.stop
         >
             {{-- Mobile Drag Handle --}}
-            <div class="sm:hidden w-12 h-1.5 bg-slate-200 rounded-full mx-auto -mt-2 mb-4 shrink-0"></div>
+            <div class="sm:hidden w-12 h-1.5 bg-slate-200 rounded-full mx-auto -mt-1 mb-4 shrink-0"></div>
             <button
                 type="button"
                 wire:click="closeDetail"
-                class="absolute top-4 right-4 sm:top-5 sm:right-5 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
             >
                 <x-icon name="close" class="w-4 h-4" />
             </button>
@@ -81,7 +81,7 @@
                                 type="button"
                                 wire:click="$set('detailSugar', 'normal')"
                                 @class([
-                                    'py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer',
+                                    'min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer leading-tight',
                                     'bg-blue-50 border-brand-blue text-brand-blue font-bold' => $detailSugar === 'normal',
                                     'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $detailSugar !== 'normal',
                                 ])
@@ -92,7 +92,7 @@
                                 type="button"
                                 wire:click="$set('detailSugar', 'less')"
                                 @class([
-                                    'py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer',
+                                    'min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer leading-tight',
                                     'bg-blue-50 border-brand-blue text-brand-blue font-bold' => $detailSugar === 'less',
                                     'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $detailSugar !== 'less',
                                 ])
@@ -103,7 +103,7 @@
                                 type="button"
                                 wire:click="$set('detailSugar', 'zero')"
                                 @class([
-                                    'py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer',
+                                    'min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer leading-tight',
                                     'bg-blue-50 border-brand-blue text-brand-blue font-bold' => $detailSugar === 'zero',
                                     'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $detailSugar !== 'zero',
                                 ])
@@ -151,7 +151,7 @@
                                 type="button"
                                 wire:click="$set('detailSauce', 'standard')"
                                 @class([
-                                    'py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer',
+                                    'min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer leading-tight',
                                     'bg-amber-50 border-amber-600 text-amber-700 font-bold' => $detailSauce === 'standard',
                                     'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $detailSauce !== 'standard',
                                 ])
@@ -162,7 +162,7 @@
                                 type="button"
                                 wire:click="$set('detailSauce', 'extra_sauce')"
                                 @class([
-                                    'py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer',
+                                    'min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer leading-tight',
                                     'bg-amber-50 border-amber-600 text-amber-700 font-bold' => $detailSauce === 'extra_sauce',
                                     'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $detailSauce !== 'extra_sauce',
                                 ])
@@ -173,7 +173,7 @@
                                 type="button"
                                 wire:click="$set('detailSauce', 'no_sauce')"
                                 @class([
-                                    'py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer',
+                                    'min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer leading-tight',
                                     'bg-amber-50 border-amber-600 text-amber-700 font-bold' => $detailSauce === 'no_sauce',
                                     'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $detailSauce !== 'no_sauce',
                                 ])
@@ -205,7 +205,7 @@
                         <button
                             type="button"
                             wire:click="decrementDetailQty"
-                            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer"
+                            class="w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer"
                         >
                             -
                         </button>
@@ -215,7 +215,7 @@
                         <button
                             type="button"
                             wire:click="incrementDetailQty"
-                            class="w-9 h-9 rounded-xl bg-brand-blue text-white font-bold flex items-center justify-center cursor-pointer"
+                            class="w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-brand-blue text-white font-bold flex items-center justify-center cursor-pointer"
                         >
                             +
                         </button>

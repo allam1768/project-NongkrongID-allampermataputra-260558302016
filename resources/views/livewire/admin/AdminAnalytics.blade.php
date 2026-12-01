@@ -184,7 +184,7 @@
         {{-- Mid Section: Peak Hours & Top Selling Menus --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
             {{-- Peak Hours Bar Graph (7 cols) --}}
-            <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
+            <div class="lg:col-span-7 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
                     <div>
                         <h2 class="text-base font-black text-slate-900">Distribusi Jam Sibuk (Peak Hours)</h2>
@@ -197,23 +197,25 @@
 
                 {{-- Chart Container with True Proportional Heights --}}
                 <div class="pt-6">
-                    <div class="flex items-end justify-between gap-3 h-48 px-2 border-b-2 border-slate-100 pb-2">
-                        @foreach ($hourlyDistribution as $bar)
-                            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                                <span class="text-[11px] font-mono font-bold {{ $bar['is_peak'] ? 'text-slate-900 font-black' : 'text-slate-500' }}">
-                                    {{ $bar['orders'] }}
-                                </span>
-                                <div class="w-full max-w-[40px] bg-slate-100 rounded-t-xl overflow-hidden flex flex-col justify-end h-[130px] border border-slate-200">
-                                    <div
-                                        style="height: {{ $bar['pct'] }}%;"
-                                        class="transition-all rounded-t-lg {{ $bar['is_peak'] ? 'bg-brand-blue' : 'bg-slate-300 group-hover:bg-slate-400' }}"
-                                    ></div>
+                    <div class="overflow-x-auto pb-1 no-scrollbar">
+                        <div class="flex items-end justify-between gap-2.5 sm:gap-3 h-48 px-2 border-b-2 border-slate-100 pb-2 min-w-[460px] sm:min-w-0">
+                            @foreach ($hourlyDistribution as $bar)
+                                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+                                    <span class="text-[11px] font-mono font-bold {{ $bar['is_peak'] ? 'text-slate-900 font-black' : 'text-slate-500' }}">
+                                        {{ $bar['orders'] }}
+                                    </span>
+                                    <div class="w-full max-w-[40px] bg-slate-100 rounded-t-xl overflow-hidden flex flex-col justify-end h-[130px] border border-slate-200">
+                                        <div
+                                            style="height: {{ $bar['pct'] }}%;"
+                                            class="transition-all rounded-t-lg {{ $bar['is_peak'] ? 'bg-brand-blue' : 'bg-slate-300 group-hover:bg-slate-400' }}"
+                                        ></div>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-500 mt-1">{{ $bar['hour'] }}</span>
                                 </div>
-                                <span class="text-[11px] font-bold text-slate-500 mt-1">{{ $bar['hour'] }}</span>
-                            </div>
-                        @endforeach
+                            @endforeach
+                        </div>
                     </div>
-                    <div class="mt-3 flex items-center justify-between text-xs text-slate-400">
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400">
                         <span>Buka 10:00 WIB</span>
                         <span class="flex items-center gap-1.5 font-medium text-slate-600">
                             <span class="w-2.5 h-2.5 rounded-sm bg-brand-blue inline-block"></span>
@@ -225,7 +227,7 @@
             </div>
 
             {{-- 5 Menu Terlaris Leaderboard (5 cols) --}}
-            <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+            <div class="lg:col-span-5 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                         <div>
@@ -283,7 +285,7 @@
         </div>
 
         {{-- Recent Orders Table with Live Search & Status Tabs --}}
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs mt-6">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-2xs mt-6">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 mb-4">
                 <div>
                     <h2 class="text-base font-black text-slate-900">Transaksi Live Terkini</h2>
@@ -349,7 +351,7 @@
                 </div>
             </div>
 
-            <div class="overflow-x-auto -mx-6 sm:mx-0 px-6 sm:px-0">
+            <div class="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
                 <table class="w-full text-left text-xs min-w-[760px]">
                     <thead>
                         <tr class="border-b-2 border-slate-200 text-slate-400 font-bold uppercase tracking-wider text-[10px]">

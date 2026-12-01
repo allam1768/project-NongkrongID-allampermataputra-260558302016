@@ -33,14 +33,14 @@
         ></div>
 
         <div
-            class="relative w-full max-w-sm sm:max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-slate-200 z-10 text-center max-h-[92vh] overflow-y-auto"
+            class="relative w-full max-w-sm sm:max-w-md bg-white rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-slate-200 z-10 text-center max-h-[92dvh] overflow-y-auto"
             @click.stop
         >
             {{-- Close Button --}}
             <button
                 type="button"
                 @click="attemptClose()"
-                class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 active:scale-95 transition-all cursor-pointer focus:outline-none z-20"
+                class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 active:scale-95 transition-all cursor-pointer focus:outline-none z-20"
                 title="Tutup Modal"
                 aria-label="Tutup Modal"
             >
@@ -335,10 +335,10 @@
                             wire:click="checkPaymentStatus(true)"
                             wire:loading.attr="disabled"
                             id="btn-check-cash-status"
-                            class="w-full h-11 bg-brand-blue hover:bg-[#003da1] text-white rounded-full font-bold text-xs cursor-pointer shadow-md flex items-center justify-center gap-2 transition active:scale-95 disabled:opacity-75 disabled:cursor-wait"
+                            class="w-full min-h-11 py-2.5 px-4 bg-brand-blue hover:bg-[#003da1] text-white rounded-full font-bold text-xs cursor-pointer shadow-md flex items-center justify-center gap-2 transition active:scale-95 disabled:opacity-75 disabled:cursor-wait"
                         >
                             <span wire:loading.remove wire:target="checkPaymentStatus" class="inline-flex items-center gap-2">
-                                <x-icon name="refresh" class="w-4 h-4 text-white" />
+                                <x-icon name="refresh" class="w-4 h-4 text-white shrink-0" />
                                 <span>Cek Status Transaksi</span>
                             </span>
                             <span wire:loading.inline-flex wire:target="checkPaymentStatus" class="items-center gap-2" style="display: none;">
@@ -354,16 +354,16 @@
                             type="button"
                             wire:click="simulatePaymentSuccess"
                             id="btn-simulate-cash-paid"
-                            class="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-xs cursor-pointer shadow-sm flex items-center justify-center gap-2 transition active:scale-95"
+                            class="w-full min-h-11 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-xs cursor-pointer shadow-sm flex items-center justify-center gap-2 transition active:scale-95 text-center leading-snug"
                         >
-                            <x-icon name="check" class="w-4 h-4 text-white" />
+                            <x-icon name="check" class="w-4 h-4 text-white shrink-0" />
                             <span>Simulasikan Kasir Menerima Tunai (Instant Backup)</span>
                         </button>
 
                         <button
                             type="button"
                             wire:click="goToTracking"
-                            class="w-full h-10 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
+                            class="w-full min-h-10 py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
                         >
                             <span>Pantau Status Pesanan (Live Tracking)</span>
                             <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-600" />

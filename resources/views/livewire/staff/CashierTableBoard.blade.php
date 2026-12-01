@@ -11,7 +11,7 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 translate-y-2"
-            class="fixed top-4 right-4 z-50 flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
+            class="fixed top-4 inset-x-4 sm:inset-x-auto sm:right-4 z-50 sm:max-w-sm flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
         >
             <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
             <span>{{ $toastMessage }}</span>
@@ -21,37 +21,39 @@
 
     {{-- Top Bar (Clean & Precision Aligned) --}}
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
             {{-- Brand, Breadcrumb & Title --}}
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <a href="{{ route('portal') }}" wire:navigate class="shrink-0 focus:outline-none">
                     <img
                         src="{{ asset('assets/img/NongkrongId-blue.svg') }}"
                         alt="Nongkrong.id"
-                        class="h-7 sm:h-8 w-auto object-contain select-none"
+                        class="h-6 sm:h-8 w-auto object-contain select-none"
                     />
                 </a>
-                <span class="w-px h-5 bg-slate-200 shrink-0"></span>
-                <div class="flex items-center gap-2 min-w-0">
-                    <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                <span class="hidden sm:inline-block w-px h-5 bg-slate-200 shrink-0"></span>
+                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
                         Kasir POS
                     </span>
-                    <h1 class="text-xs sm:text-sm font-black text-slate-900 tracking-tight whitespace-nowrap">
-                        Status Meja Kasir
+                    <h1 class="text-xs sm:text-sm font-black text-slate-900 tracking-tight whitespace-nowrap truncate">
+                        <span class="sm:hidden">Meja</span>
+                        <span class="hidden sm:inline">Status Meja Kasir</span>
                     </h1>
                 </div>
             </div>
 
             {{-- Right: Scan Ticket, Cashier Identity & Logout --}}
-            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
                 <button
                     type="button"
                     wire:click="openScannerModal"
-                    class="h-9 px-3.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95 shrink-0"
+                    class="h-9 px-2.5 sm:px-3.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95 shrink-0"
                     title="Scan QR Tiket Pembeli Tunai"
                 >
-                    <x-icon name="camera" class="w-3.5 h-3.5 text-white" />
-                    <span>Scan Tiket Kasir</span>
+                    <x-icon name="camera" class="w-3.5 h-3.5 text-white shrink-0" />
+                    <span class="sm:hidden">Scan QR</span>
+                    <span class="hidden sm:inline">Scan Tiket Kasir</span>
                 </button>
 
                 <span class="hidden sm:inline-block w-px h-5 bg-slate-200 shrink-0"></span>
@@ -64,7 +66,7 @@
                 <button
                     type="button"
                     wire:click="confirmLogout"
-                    class="h-9 px-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+                    class="h-9 px-2.5 sm:px-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
                     title="Keluar dari sesi kasir"
                 >
                     <x-icon name="logout" class="w-3.5 h-3.5 text-slate-500" />
@@ -79,17 +81,17 @@
         {{-- Pending Cash Orders Notification Banner --}}
         @if ($pendingCashOrders->isNotEmpty())
             <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 shadow-2xs space-y-3">
-                <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
-                        <span class="text-xs font-black text-slate-900 uppercase tracking-wide truncate">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                    <div class="flex items-start sm:items-center gap-2 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0 mt-1 sm:mt-0"></span>
+                        <span class="text-xs font-black text-slate-900 uppercase tracking-wide leading-snug sm:truncate">
                             {{ $pendingCashOrders->count() }} Pesanan Meja Menunggu Pembayaran Tunai
                         </span>
                     </div>
                     <button
                         type="button"
                         wire:click="openScannerModal"
-                        class="px-3 py-1.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-2xs active:scale-95 shrink-0"
+                        class="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition shadow-2xs active:scale-95 shrink-0"
                     >
                         <x-icon name="camera" class="w-3.5 h-3.5 text-white" />
                         <span>Scan Kamera</span>
@@ -296,7 +298,7 @@
                                 <button
                                     type="button"
                                     wire:click.stop="updateTableStatus({{ $tbl->id }}, 'available')"
-                                    class="px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer {{ $isAvailable ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
+                                    class="px-2.5 py-1.5 sm:px-2 sm:py-0.5 rounded text-[11px] sm:text-[10px] font-bold transition cursor-pointer {{ $isAvailable ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
                                     title="Tandai Kosong"
                                 >
                                     Kosong
@@ -304,7 +306,7 @@
                                 <button
                                     type="button"
                                     wire:click.stop="updateTableStatus({{ $tbl->id }}, 'occupied')"
-                                    class="px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer {{ $isOccupied ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
+                                    class="px-2.5 py-1.5 sm:px-2 sm:py-0.5 rounded text-[11px] sm:text-[10px] font-bold transition cursor-pointer {{ $isOccupied ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
                                     title="Tandai Terisi"
                                 >
                                     Terisi
@@ -312,7 +314,7 @@
                                 <button
                                     type="button"
                                     wire:click.stop="updateTableStatus({{ $tbl->id }}, 'dirty')"
-                                    class="px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer {{ $isDirty ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
+                                    class="px-2.5 py-1.5 sm:px-2 sm:py-0.5 rounded text-[11px] sm:text-[10px] font-bold transition cursor-pointer {{ $isDirty ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
                                     title="Tandai Kotor"
                                 >
                                     Kotor
@@ -522,13 +524,13 @@
             class="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
             <div @click="closeModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-            <div class="relative w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border-2 border-slate-200 z-10 space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center">
+            <div class="relative w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-slate-200 z-10 space-y-4 max-h-[92dvh] overflow-y-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
                             <x-icon name="camera" class="w-4 h-4 text-brand-blue" />
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <h3 class="text-sm font-black text-slate-900">Arahkan Kamera ke QR Tiket</h3>
                             <p class="text-[11px] text-slate-500 font-medium">Pindai QR order dari HP pelanggan</p>
                         </div>
@@ -536,7 +538,7 @@
                     <button
                         type="button"
                         @click="closeModal()"
-                        class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer transition active:scale-95"
+                        class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer transition active:scale-95 shrink-0"
                     >
                         <x-icon name="x" class="w-4 h-4" />
                     </button>
@@ -608,10 +610,10 @@
     @if ($showTicketModal && $selectedTicketOrder)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div wire:click="closeTicketModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-            <div class="relative w-full max-w-lg bg-white rounded-3xl p-6 shadow-2xl border-2 border-slate-200 z-10 space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <div>
-                        <div class="flex items-center gap-2">
+            <div class="relative w-full max-w-lg bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-slate-200 z-10 space-y-4 max-h-[92dvh] overflow-y-auto">
+                <div class="flex items-start sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-mono font-black text-xs">
                                 {{ $selectedTicketOrder->table ? 'MEJA '.$selectedTicketOrder->table->table_number : 'TAKEAWAY' }}
                             </span>
@@ -626,7 +628,7 @@
                     <button
                         type="button"
                         wire:click="closeTicketModal"
-                        class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer transition"
+                        class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer transition shrink-0"
                     >
                         <x-icon name="x" class="w-4 h-4" />
                     </button>
@@ -663,12 +665,12 @@
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-200 gap-2">
                         <span class="font-bold text-slate-600">Uang Diterima:</span>
                         <input
                             type="number"
                             wire:model.live="ticketCashGiven"
-                            class="w-36 h-9 px-3 text-right bg-white border border-slate-300 rounded-lg font-mono font-black text-slate-900 focus:outline-none focus:border-slate-800"
+                            class="w-32 sm:w-36 h-10 sm:h-9 px-3 text-right bg-white border border-slate-300 rounded-lg font-mono font-black text-slate-900 focus:outline-none focus:border-slate-800"
                         />
                     </div>
 
@@ -676,21 +678,21 @@
                         <button
                             type="button"
                             wire:click="setExactTicketCash"
-                            class="flex-1 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 cursor-pointer"
+                            class="flex-1 py-2 sm:py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 cursor-pointer"
                         >
                             Uang Pas
                         </button>
                         <button
                             type="button"
                             wire:click="setTicketCashGiven(50000)"
-                            class="flex-1 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 cursor-pointer"
+                            class="flex-1 py-2 sm:py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 cursor-pointer"
                         >
                             50.000
                         </button>
                         <button
                             type="button"
                             wire:click="setTicketCashGiven(100000)"
-                            class="flex-1 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 cursor-pointer"
+                            class="flex-1 py-2 sm:py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 cursor-pointer"
                         >
                             100.000
                         </button>
@@ -705,11 +707,11 @@
                 </div>
 
                 {{-- Action Buttons --}}
-                <div class="flex gap-2 pt-1">
+                <div class="flex flex-col-reverse sm:flex-row gap-2 pt-1">
                     <button
                         type="button"
                         wire:click="closeTicketModal"
-                        class="flex-1 h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer"
+                        class="sm:flex-1 h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer"
                     >
                         Batal
                     </button>
@@ -717,9 +719,9 @@
                         type="button"
                         wire:click="confirmTicketPayment"
                         @disabled($ticketCashGiven < (float)$selectedTicketOrder->total_amount)
-                        class="flex-2 h-11 bg-brand-blue hover:bg-[#003da1] disabled:opacity-40 text-white rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs disabled:cursor-not-allowed active:scale-98"
+                        class="sm:flex-2 h-11 px-3 bg-brand-blue hover:bg-[#003da1] disabled:opacity-40 text-white rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs disabled:cursor-not-allowed active:scale-98"
                     >
-                        <x-icon name="check" class="w-4 h-4 text-white" />
+                        <x-icon name="check" class="w-4 h-4 text-white shrink-0" />
                         <span>Terima Tunai & Kirim ke Dapur</span>
                     </button>
                 </div>
@@ -730,7 +732,7 @@
     {{-- Logout Confirmation Modal --}}
     @if ($showLogoutModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center max-h-[92dvh] overflow-y-auto">
                 <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto">
                     <x-icon name="logout" class="w-6 h-6 text-slate-700" />
                 </div>

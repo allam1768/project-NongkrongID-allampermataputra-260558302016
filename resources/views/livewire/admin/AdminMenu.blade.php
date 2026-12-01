@@ -6,7 +6,7 @@
     @include('livewire.admin.partials.sidebar')
 
     {{-- Main Content --}}
-    <main class="flex-1 p-5 sm:p-8 overflow-y-auto lg:h-screen">
+    <main class="flex-1 p-4 sm:p-8 overflow-y-auto lg:h-screen">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-slate-200">
             <div>
@@ -17,7 +17,7 @@
             <button
                 type="button"
                 wire:click="openCreateModal"
-                class="px-4 py-2.5 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer"
+                class="w-full sm:w-auto justify-center px-4 py-2.5 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer"
             >
                 <x-icon name="plus" class="w-4 h-4 text-white" />
                 <span>Tambah Menu Baru</span>
@@ -44,7 +44,7 @@
         {{-- Menu Table --}}
         <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-xs mt-4 overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
+                <table class="w-full min-w-[700px] text-left text-xs">
                     <thead>
                         <tr class="bg-slate-50 border-b-2 border-slate-200 text-slate-500 font-bold">
                             <th class="py-3 px-4">Menu</th>
@@ -92,7 +92,7 @@
                                     <button
                                         type="button"
                                         wire:click="toggleAvailability({{ $m->id }})"
-                                        class="px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer {{ $m->is_available ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-red-100 text-red-800 hover:bg-red-200' }}"
+                                        class="px-3 py-1.5 sm:py-1 rounded-full text-[11px] font-bold transition cursor-pointer {{ $m->is_available ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-red-100 text-red-800 hover:bg-red-200' }}"
                                     >
                                         {{ $m->is_available ? 'Tersedia' : 'Habis' }}
                                     </button>
@@ -102,7 +102,7 @@
                                         type="button"
                                         wire:click="deleteMenu({{ $m->id }})"
                                         wire:confirm="Yakin ingin menghapus menu {{ $m->name }}?"
-                                        class="text-red-500 hover:text-red-700 font-bold text-xs cursor-pointer p-1"
+                                        class="text-red-500 hover:text-red-700 font-bold text-xs cursor-pointer px-2.5 py-2 sm:p-1"
                                     >
                                         Hapus
                                     </button>

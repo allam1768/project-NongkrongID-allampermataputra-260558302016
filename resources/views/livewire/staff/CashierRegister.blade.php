@@ -38,7 +38,7 @@
         }
     }"
     @open-midtrans-snap.window="openMidtrans($event.detail.token || $event.detail)"
-    class="h-screen flex flex-col bg-[#F8FAFC] font-sans overflow-hidden text-slate-800"
+    class="min-h-dvh lg:h-screen flex flex-col bg-[#F8FAFC] font-sans lg:overflow-hidden text-slate-800"
 >
 
     {{-- Notification Toast (Top Right - Unified Single Toast) --}}
@@ -53,7 +53,7 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 translate-y-2"
-            class="fixed top-4 right-4 z-50 flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
+            class="fixed top-4 inset-x-4 sm:inset-x-auto sm:right-4 z-50 sm:max-w-sm flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
         >
             <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
             <span>{{ $toastMessage }}</span>
@@ -62,40 +62,40 @@
     @endif
 
     {{-- Top Bar (Single Row, Precision Aligned) --}}
-    <header class="shrink-0 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 shadow-2xs z-30">
-        <div class="max-w-[1720px] h-full mx-auto flex items-center justify-between gap-4">
+    <header class="shrink-0 h-16 bg-white border-b border-slate-200 px-3.5 sm:px-6 shadow-2xs z-30">
+        <div class="max-w-[1720px] h-full mx-auto flex items-center justify-between gap-2 sm:gap-4">
             {{-- Left: Logo & Navigation --}}
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <a href="{{ route('portal') }}" wire:navigate class="shrink-0 focus:outline-none">
                     <img
                         src="{{ asset('assets/img/NongkrongId-blue.svg') }}"
                         alt="Nongkrong.id"
-                        class="h-7 w-auto object-contain shrink-0 select-none"
+                        class="h-6 sm:h-7 w-auto object-contain shrink-0 select-none"
                     />
                 </a>
                 <span class="hidden sm:inline-block w-px h-5 bg-slate-200 shrink-0"></span>
-                <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
                         Kasir POS
                     </span>
                     <a
                         href="{{ route('staff.cashier-tables') }}"
                         wire:navigate
-                        class="text-xs font-bold text-slate-600 hover:text-brand-blue flex items-center gap-1.5 transition ml-1"
+                        class="text-xs font-bold text-slate-600 hover:text-brand-blue flex items-center gap-1.5 transition p-1.5 sm:p-0 sm:ml-1"
                         title="Kembali ke Denah Meja"
                     >
-                        <x-icon name="arrow-left" class="w-3.5 h-3.5 text-slate-400" />
+                        <x-icon name="arrow-left" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-400" />
                         <span class="hidden md:inline">Daftar Meja</span>
                     </a>
                 </div>
             </div>
 
             {{-- Right: Table Indicator, Identity & Logout --}}
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <button
                     type="button"
                     wire:click="openTableModal"
-                    class="h-9 px-3 rounded-xl border text-xs font-bold transition flex items-center gap-2 cursor-pointer bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 shadow-2xs active:scale-95"
+                    class="h-9 px-2.5 sm:px-3 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 sm:gap-2 cursor-pointer bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 shadow-2xs active:scale-95"
                     title="Ubah Meja Terpilih"
                 >
                     <span class="w-2 h-2 rounded-full {{ $this->available_tables_count > 0 ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>
@@ -112,7 +112,7 @@
                 <button
                     type="button"
                     wire:click="confirmLogout"
-                    class="h-9 px-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+                    class="h-9 px-2.5 sm:px-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
                     title="Logout Kasir"
                 >
                     <x-icon name="logout" class="w-3.5 h-3.5 text-slate-500" />
@@ -122,11 +122,11 @@
         </div>
     </header>
 
-    {{-- Dual Pane Workspace (Fixed Viewport, Scroll Independent) --}}
-    <main class="flex-1 min-h-0 max-w-[1720px] w-full mx-auto px-4 sm:px-6 py-4 overflow-hidden">
-        <div class="flex flex-col lg:flex-row gap-4 h-full items-stretch min-h-0">
-            {{-- Left Pane: Catalog & Menus (Scrolls Independently) --}}
-            <div class="flex-1 min-h-0 flex flex-col overflow-hidden">
+    {{-- Dual Pane Workspace (Fixed Viewport on lg+, Stacked Scrollable on < lg) --}}
+    <main class="flex-1 lg:min-h-0 max-w-[1720px] w-full mx-auto px-4 sm:px-6 py-4 pb-24 lg:pb-4 lg:overflow-hidden">
+        <div class="flex flex-col lg:flex-row gap-4 lg:h-full items-stretch lg:min-h-0">
+            {{-- Left Pane: Catalog & Menus (Scrolls Independently on lg+) --}}
+            <div class="flex-1 lg:min-h-0 flex flex-col lg:overflow-hidden">
                 {{-- Search & Category Filter --}}
                 <div class="shrink-0 mb-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
                     <div class="relative flex items-center">
@@ -146,8 +146,8 @@
                     ])
                 </div>
 
-                {{-- Menu Grid (Scrolls Independently) --}}
-                <div class="flex-1 min-h-0 overflow-y-auto pr-1 pb-4">
+                {{-- Menu Grid (Scrolls Independently on lg+) --}}
+                <div class="flex-1 lg:min-h-0 lg:overflow-y-auto lg:pr-1 pb-4">
                     <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
                         @forelse ($menus as $menu)
                             @php
@@ -189,7 +189,7 @@
                                         type="button"
                                         wire:click.stop="addToCart({{ $menu->id }})"
                                         title="Tambah Cepat Standar"
-                                        class="h-7 px-2.5 rounded-lg bg-slate-100 text-slate-800 hover:bg-brand-blue hover:text-white text-[11px] font-bold flex items-center gap-1 transition cursor-pointer shadow-2xs active:scale-95"
+                                        class="min-h-9 sm:min-h-0 sm:h-7 px-2.5 rounded-lg bg-slate-100 text-slate-800 hover:bg-brand-blue hover:text-white text-[11px] font-bold flex items-center gap-1 transition cursor-pointer shadow-2xs active:scale-95"
                                     >
                                         <x-icon name="plus" class="w-3 h-3 text-inherit" />
                                         <span>Pilih</span>
@@ -205,8 +205,8 @@
                 </div>
             </div>
 
-            {{-- Right Pane: Active Register Bill (Fixed, Fits Screen) --}}
-            <div id="cashier-active-bill" class="w-full lg:w-[420px] xl:w-[450px] shrink-0 h-full flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs overflow-hidden">
+            {{-- Right Pane: Active Register Bill (Fixed on lg+, Stacked on < lg) --}}
+            <div id="cashier-active-bill" class="w-full lg:w-[420px] xl:w-[450px] shrink-0 lg:h-full flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs lg:overflow-hidden">
                 <div class="space-y-2.5 shrink-0">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                         <div>
@@ -225,7 +225,7 @@
                     </div>
 
                     {{-- Customer Info & Table Selection --}}
-                    <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-2 text-xs">
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pembeli</label>
                             <input
@@ -302,7 +302,7 @@
                                 <button
                                     type="button"
                                     wire:click="updateQuantity('{{ $index }}', -1)"
-                                    class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer shadow-2xs active:scale-95"
+                                    class="w-8 h-8 sm:w-6 sm:h-6 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer shadow-2xs active:scale-95"
                                 >
                                     -
                                 </button>
@@ -310,17 +310,17 @@
                                 <button
                                     type="button"
                                     wire:click="updateQuantity('{{ $index }}', 1)"
-                                    class="w-6 h-6 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center hover:bg-black cursor-pointer shadow-2xs active:scale-95"
+                                    class="w-8 h-8 sm:w-6 sm:h-6 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center hover:bg-black cursor-pointer shadow-2xs active:scale-95"
                                 >
                                     +
                                 </button>
                                 <button
                                     type="button"
                                     wire:click="removeFromCart('{{ $index }}')"
-                                    class="w-6 h-6 rounded-lg text-rose-500 hover:text-rose-700 font-bold flex items-center justify-center cursor-pointer ml-1 active:scale-95"
+                                    class="w-8 h-8 sm:w-6 sm:h-6 rounded-lg text-rose-500 hover:text-rose-700 font-bold flex items-center justify-center cursor-pointer ml-1 active:scale-95"
                                     title="Hapus"
                                 >
-                                    <x-icon name="trash" class="w-3 h-3 text-inherit" />
+                                    <x-icon name="trash" class="w-3.5 h-3.5 sm:w-3 sm:h-3 text-inherit" />
                                 </button>
                             </div>
                         </div>
@@ -355,7 +355,7 @@
                         <button
                             type="button"
                             wire:click="$set('paymentMethod', 'cash')"
-                            class="h-8.5 px-1 rounded-xl border flex items-center justify-center gap-1 cursor-pointer transition text-xs {{ $paymentMethod === 'cash' ? 'bg-brand-blue text-white border-brand-blue shadow-xs font-black' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}"
+                            class="min-h-12 sm:min-h-0 sm:h-8.5 px-1.5 py-1.5 sm:py-0 rounded-xl border flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer transition text-[11px] sm:text-xs {{ $paymentMethod === 'cash' ? 'bg-brand-blue text-white border-brand-blue shadow-xs font-black' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}"
                         >
                             <x-icon name="banknote" class="w-3.5 h-3.5" />
                             <span>Tunai</span>
@@ -363,7 +363,7 @@
                         <button
                             type="button"
                             wire:click="$set('paymentMethod', 'qris')"
-                            class="h-8.5 px-1 rounded-xl border flex items-center justify-center gap-1 cursor-pointer transition text-xs {{ $paymentMethod === 'qris' ? 'bg-brand-blue text-white border-brand-blue shadow-xs font-black' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}"
+                            class="min-h-12 sm:min-h-0 sm:h-8.5 px-1.5 py-1.5 sm:py-0 rounded-xl border flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer transition text-[11px] sm:text-xs {{ $paymentMethod === 'qris' ? 'bg-brand-blue text-white border-brand-blue shadow-xs font-black' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}"
                         >
                             <x-icon name="qr-code" class="w-3.5 h-3.5" />
                             <span>QRIS Snap</span>
@@ -371,7 +371,7 @@
                         <button
                             type="button"
                             wire:click="$set('paymentMethod', 'qris_static')"
-                            class="h-8.5 px-1 rounded-xl border flex items-center justify-center gap-1 cursor-pointer transition text-xs {{ $paymentMethod === 'qris_static' ? 'bg-brand-blue text-white border-brand-blue shadow-xs font-black' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}"
+                            class="min-h-12 sm:min-h-0 sm:h-8.5 px-1.5 py-1.5 sm:py-0 rounded-xl border flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer transition text-[11px] sm:text-xs {{ $paymentMethod === 'qris_static' ? 'bg-brand-blue text-white border-brand-blue shadow-xs font-black' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}"
                         >
                             <x-icon name="credit-card" class="w-3.5 h-3.5" />
                             <span>QRIS Meja</span>
@@ -490,9 +490,9 @@
             </div>
         </div>
 
-        {{-- Mobile Floating Bill Shortcut (Hanya di layar < md) --}}
+        {{-- Mobile Floating Bill Shortcut (Hanya di layar < lg) --}}
         @if (!empty($cart))
-            <div class="md:hidden fixed bottom-4 inset-x-4 z-30">
+            <div class="lg:hidden fixed bottom-4 inset-x-4 z-30">
                 <a
                     href="#cashier-active-bill"
                     class="w-full py-3.5 px-5 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl shadow-xl flex items-center justify-between font-bold text-xs active:scale-98 transition"
@@ -514,7 +514,7 @@
     @if ($showSuccessModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div wire:click="closeSuccessModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-            <div class="relative w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border-2 border-slate-200 z-10 text-center">
+            <div class="relative w-full max-w-sm bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-slate-200 z-10 text-center max-h-[92dvh] overflow-y-auto">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-brand-blue border border-blue-200 flex items-center justify-center mb-3">
                     <x-icon name="check" class="w-8 h-8 text-brand-blue" />
                 </div>
@@ -559,9 +559,9 @@
     @if ($showCustomModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div wire:click="closeCustomModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-            <div class="relative w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border-2 border-slate-200 z-10 space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <div>
+            <div class="relative w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-slate-200 z-10 space-y-4 max-h-[92dvh] overflow-y-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 gap-2">
+                    <div class="min-w-0">
                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-800">
                             {{ $customMenuCategory ?? ($customIsBeverage ? 'Minuman' : 'Makanan') }}
                         </span>
@@ -571,7 +571,7 @@
                     <button
                         type="button"
                         wire:click="closeCustomModal"
-                        class="p-1.5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                        class="w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0"
                     >
                         <x-icon name="close" class="w-4 h-4 text-inherit" />
                     </button>
@@ -618,7 +618,7 @@
                                     type="button"
                                     wire:click="$set('customSugar', 'normal')"
                                     @class([
-                                        'py-1.5 px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs',
+                                        'min-h-[42px] sm:min-h-0 py-2 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs leading-tight',
                                         'bg-brand-blue border-brand-blue text-white shadow-xs font-black' => $customSugar === 'normal',
                                         'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $customSugar !== 'normal',
                                     ])
@@ -629,7 +629,7 @@
                                     type="button"
                                     wire:click="$set('customSugar', 'less')"
                                     @class([
-                                        'py-1.5 px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs',
+                                        'min-h-[42px] sm:min-h-0 py-2 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs leading-tight',
                                         'bg-brand-blue border-brand-blue text-white shadow-xs font-black' => $customSugar === 'less',
                                         'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $customSugar !== 'less',
                                     ])
@@ -640,7 +640,7 @@
                                     type="button"
                                     wire:click="$set('customSugar', 'zero')"
                                     @class([
-                                        'py-1.5 px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs',
+                                        'min-h-[42px] sm:min-h-0 py-2 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs leading-tight',
                                         'bg-brand-blue border-brand-blue text-white shadow-xs font-black' => $customSugar === 'zero',
                                         'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $customSugar !== 'zero',
                                     ])
@@ -688,7 +688,7 @@
                                     type="button"
                                     wire:click="$set('customSauce', 'standard')"
                                     @class([
-                                        'py-1.5 px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs',
+                                        'min-h-[42px] sm:min-h-0 py-2 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs leading-tight',
                                         'bg-brand-blue border-brand-blue text-white shadow-xs font-black' => $customSauce === 'standard',
                                         'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $customSauce !== 'standard',
                                     ])
@@ -699,7 +699,7 @@
                                     type="button"
                                     wire:click="$set('customSauce', 'extra_sauce')"
                                     @class([
-                                        'py-1.5 px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs',
+                                        'min-h-[42px] sm:min-h-0 py-2 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs leading-tight',
                                         'bg-brand-blue border-brand-blue text-white shadow-xs font-black' => $customSauce === 'extra_sauce',
                                         'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $customSauce !== 'extra_sauce',
                                     ])
@@ -710,7 +710,7 @@
                                     type="button"
                                     wire:click="$set('customSauce', 'no_sauce')"
                                     @class([
-                                        'py-1.5 px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs',
+                                        'min-h-[42px] sm:min-h-0 py-2 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold border transition text-center cursor-pointer text-xs leading-tight',
                                         'bg-brand-blue border-brand-blue text-white shadow-xs font-black' => $customSauce === 'no_sauce',
                                         'bg-white border-slate-200 text-slate-600 hover:bg-slate-50' => $customSauce !== 'no_sauce',
                                     ])
@@ -741,7 +741,7 @@
                             <button
                                 type="button"
                                 wire:click="decrementCustomQty"
-                                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer"
+                                class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer"
                             >
                                 -
                             </button>
@@ -749,7 +749,7 @@
                             <button
                                 type="button"
                                 wire:click="incrementCustomQty"
-                                class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center hover:bg-black cursor-pointer"
+                                class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center hover:bg-black cursor-pointer"
                             >
                                 +
                             </button>
@@ -775,11 +775,11 @@
     {{-- Modal Status & Denah Meja Kasir --}}
     @if ($showTableModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-3xl w-full p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150 max-h-[92dvh] overflow-y-auto">
                 {{-- Header Modal --}}
-                <div class="flex items-center justify-between pb-3 border-b-2 border-slate-100">
-                    <div>
-                        <div class="flex items-center gap-2">
+                <div class="flex items-start sm:items-center justify-between gap-3 pb-3 border-b-2 border-slate-100">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
                             <h2 class="text-base font-black text-slate-900">Denah & Status Meja Cafe</h2>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-black {{ $this->available_tables_count > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">
                                 {{ $this->available_tables_count }} Meja Kosong / {{ $this->total_tables_count }} Total
@@ -790,7 +790,7 @@
                     <button
                         type="button"
                         wire:click="closeTableModal"
-                        class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-black cursor-pointer text-sm"
+                        class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-black cursor-pointer text-sm shrink-0"
                     >
                         ✕
                     </button>
@@ -859,7 +859,7 @@
     {{-- Logout Confirmation Modal --}}
     @if ($showLogoutModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center max-h-[92dvh] overflow-y-auto">
                 <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto">
                     <x-icon name="logout" class="w-6 h-6 text-slate-700" />
                 </div>

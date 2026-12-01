@@ -101,7 +101,7 @@
         <div class="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full py-4 sm:py-3 relative z-10">
 
             {{-- 1. Smart Table & Facility Status Strip --}}
-            <div class="w-full bg-blue-50/80 border-2 border-blue-200 rounded-2xl px-3.5 py-2 flex items-center justify-between mb-3 select-none">
+            <div class="w-full bg-blue-50/80 border-2 border-blue-200 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 mb-3 select-none">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span class="text-xs font-bold text-brand-blue font-poppins">

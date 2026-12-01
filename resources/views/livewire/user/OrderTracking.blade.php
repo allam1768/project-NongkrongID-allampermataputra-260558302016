@@ -44,7 +44,7 @@
 
     {{-- Top Navigation Bar --}}
     <header class="sticky top-0 z-40 bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5 shadow-2xs">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
             {{-- Left: Back to Order & Title --}}
             <div class="flex items-center gap-3 min-w-0">
                 <a
@@ -254,7 +254,7 @@
                                         {{ $item['quantity'] }}x
                                     </span>
                                     <div class="min-w-0">
-                                        <h4 class="text-sm font-bold text-slate-900 leading-snug truncate">
+                                        <h4 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2 sm:truncate">
                                             {{ $item['name'] }}
                                         </h4>
                                         @if (!empty($item['notes']))
@@ -433,10 +433,10 @@
     @if ($showQrisModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div wire:click="$set('showQrisModal', false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-            <div class="relative w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 z-10 text-center">
+            <div class="relative w-full max-w-sm bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200 z-10 text-center max-h-[92dvh] overflow-y-auto">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                     <span class="text-xs font-black text-brand-blue">QRIS NONGKRONG.ID</span>
-                    <button wire:click="$set('showQrisModal', false)" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+                    <button wire:click="$set('showQrisModal', false)" class="w-9 h-9 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0">
                         <x-icon name="close" class="w-4 h-4" />
                     </button>
                 </div>

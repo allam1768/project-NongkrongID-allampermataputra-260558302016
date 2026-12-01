@@ -6,7 +6,7 @@
     @include('livewire.admin.partials.sidebar')
 
     {{-- Main Content --}}
-    <main class="flex-1 p-5 sm:p-8 overflow-y-auto lg:h-screen">
+    <main class="flex-1 p-4 sm:p-8 overflow-y-auto lg:h-screen">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-slate-200">
             <div>
@@ -17,7 +17,7 @@
             <button
                 type="button"
                 wire:click="openCreateModal"
-                class="px-4 py-2.5 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer"
+                class="w-full sm:w-auto justify-center px-4 py-2.5 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer"
             >
                 <x-icon name="plus" class="w-4 h-4 text-white" />
                 <span>Tambah Meja Baru</span>
@@ -37,18 +37,18 @@
             </div>
 
             {{-- Status Filter Tabs --}}
-            <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 w-full sm:w-auto overflow-x-auto text-xs font-bold">
+            <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 w-full sm:w-auto overflow-x-auto no-scrollbar text-xs font-bold">
                 <button
                     type="button"
                     wire:click="$set('statusFilter', 'all')"
-                    class="px-3 py-1.5 rounded-lg transition cursor-pointer {{ $statusFilter === 'all' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
+                    class="px-3 py-1.5 rounded-lg transition cursor-pointer shrink-0 whitespace-nowrap {{ $statusFilter === 'all' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
                 >
                     Semua Meja
                 </button>
                 <button
                     type="button"
                     wire:click="$set('statusFilter', 'available')"
-                    class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 {{ $statusFilter === 'available' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
+                    class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap {{ $statusFilter === 'available' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
                 >
                     <span class="w-2 h-2 rounded-full {{ $statusFilter === 'available' ? 'bg-white' : 'bg-emerald-500' }}"></span>
                     <span>Kosong</span>
@@ -56,7 +56,7 @@
                 <button
                     type="button"
                     wire:click="$set('statusFilter', 'occupied')"
-                    class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 {{ $statusFilter === 'occupied' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
+                    class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap {{ $statusFilter === 'occupied' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
                 >
                     <span class="w-2 h-2 rounded-full {{ $statusFilter === 'occupied' ? 'bg-white' : 'bg-rose-500' }}"></span>
                     <span>Terisi</span>
@@ -64,7 +64,7 @@
                 <button
                     type="button"
                     wire:click="$set('statusFilter', 'reserved')"
-                    class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 {{ $statusFilter === 'reserved' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
+                    class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap {{ $statusFilter === 'reserved' ? 'bg-brand-blue text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}"
                 >
                     <span class="w-2 h-2 rounded-full {{ $statusFilter === 'reserved' ? 'bg-white' : 'bg-amber-500' }}"></span>
                     <span>Reservasi</span>
@@ -80,7 +80,7 @@
                     $isOcc = ($tbl->status === 'occupied');
                     $qrImgUrl = \App\Services\QrCodeService::generateForTable($tbl);
                 @endphp
-                <div class="bg-white rounded-3xl border-2 border-slate-200 hover:border-slate-300 p-5 shadow-xs flex flex-col justify-between transition hover:shadow-md">
+                <div class="bg-white rounded-3xl border-2 border-slate-200 hover:border-slate-300 p-4 sm:p-5 shadow-xs flex flex-col justify-between transition hover:shadow-md">
                     <div>
                         {{-- Top Card Header --}}
                         <div class="flex items-start justify-between gap-3 mb-4">
@@ -121,14 +121,14 @@
                     </div>
 
                     {{-- Card Action Footer --}}
-                    <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap sm:flex-nowrap items-center gap-2">
                         {{-- Button Cetak Stiker --}}
                         <button
                             type="button"
                             wire:click="openPrintModal({{ $tbl->id }})"
-                            class="flex-1 py-2 px-3 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-98"
+                            class="flex-1 min-w-[140px] sm:min-w-0 min-h-10 sm:min-h-0 py-2 px-3 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-98 whitespace-nowrap"
                         >
-                            <x-icon name="qris" class="w-3.5 h-3.5 text-white" />
+                            <x-icon name="qris" class="w-3.5 h-3.5 text-white shrink-0" />
                             <span>Cetak Stiker QR</span>
                         </button>
 
@@ -136,7 +136,7 @@
                         <button
                             type="button"
                             wire:click="toggleStatus({{ $tbl->id }})"
-                            class="py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer"
+                            class="min-h-10 sm:min-h-0 py-2 px-3 sm:px-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer shrink-0"
                             title="{{ $isAvail ? 'Tandai terisi' : 'Kosongkan meja' }}"
                         >
                             {{ $isAvail ? 'Isi' : 'Kosongkan' }}
@@ -146,7 +146,7 @@
                         <button
                             type="button"
                             wire:click="openEditModal({{ $tbl->id }})"
-                            class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition cursor-pointer"
+                            class="w-10 h-10 sm:w-auto sm:h-auto p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition cursor-pointer flex items-center justify-center shrink-0"
                             title="Edit data meja"
                         >
                             <x-icon name="edit" class="w-3.5 h-3.5 text-slate-700" />
@@ -157,7 +157,7 @@
                             type="button"
                             wire:confirm="Yakin ingin menghapus Meja {{ $tbl->table_number }}?"
                             wire:click="deleteTable({{ $tbl->id }})"
-                            class="p-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition cursor-pointer"
+                            class="w-10 h-10 sm:w-auto sm:h-auto p-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition cursor-pointer flex items-center justify-center shrink-0"
                             title="Hapus meja"
                         >
                             <x-icon name="trash" class="w-3.5 h-3.5 text-rose-600" />
@@ -177,9 +177,9 @@
     {{-- MODAL TAMBAH / EDIT MEJA --}}
     @if ($showFormModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-md w-full p-6 shadow-xl relative animate-in fade-in zoom-in duration-150">
-                <div class="flex items-center justify-between pb-4 border-b-2 border-slate-100 mb-5">
-                    <div>
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-xl relative animate-in fade-in zoom-in duration-150 max-h-[92dvh] overflow-y-auto">
+                <div class="flex items-start sm:items-center justify-between gap-2 pb-4 border-b-2 border-slate-100 mb-5">
+                    <div class="min-w-0">
                         <h2 class="text-lg font-black text-slate-900">
                             {{ $tableId ? 'Edit Meja' : 'Tambah Meja Kafe Baru' }}
                         </h2>
@@ -188,7 +188,7 @@
                     <button
                         type="button"
                         wire:click="closeFormModal"
-                        class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                        class="w-9 h-9 sm:w-auto sm:h-auto p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition cursor-pointer flex items-center justify-center shrink-0"
                     >
                         <x-icon name="x" class="w-5 h-5 text-slate-500" />
                     </button>
@@ -260,21 +260,21 @@
     {{-- MODAL CETAK STIKER QR MEJA (PRINT READY) --}}
     @if ($showPrintModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-6 shadow-2xl relative text-center">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-4 sm:p-6 shadow-2xl relative text-center max-h-[92dvh] overflow-y-auto">
                 {{-- Header Modal --}}
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                     <span class="text-xs font-black text-slate-400 uppercase tracking-wider">Preview Stiker Meja</span>
                     <button
                         type="button"
                         wire:click="closePrintModal"
-                        class="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                        class="w-9 h-9 sm:w-auto sm:h-auto p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition cursor-pointer flex items-center justify-center"
                     >
                         <x-icon name="x" class="w-4 h-4 text-slate-500" />
                     </button>
                 </div>
 
                 {{-- Printable Sticker Frame --}}
-                <div id="printable-sticker-area" class="p-6 bg-white rounded-2xl border-4 border-slate-900 shadow-md flex flex-col items-center">
+                <div id="printable-sticker-area" class="p-4 sm:p-6 bg-white rounded-2xl border-4 border-slate-900 shadow-md flex flex-col items-center">
                     {{-- Logo Kafe --}}
                     <div class="flex items-center justify-center mb-2">
                         <img
@@ -290,7 +290,7 @@
                     </div>
 
                     {{-- QR Code Image --}}
-                    <div class="w-56 h-56 p-3 bg-white rounded-2xl border-2 border-slate-900 shadow-inner flex items-center justify-center mb-3">
+                    <div class="w-48 h-48 sm:w-56 sm:h-56 p-3 bg-white rounded-2xl border-2 border-slate-900 shadow-inner flex items-center justify-center mb-3">
                         <img
                             id="sticker-preview-img"
                             src="{{ $printQrUrl }}"

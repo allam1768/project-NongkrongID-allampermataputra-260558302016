@@ -1,4 +1,4 @@
-<div wire:poll.10s class="h-screen flex flex-col bg-[#F8FAFC] font-sans overflow-hidden text-slate-800">
+<div wire:poll.10s class="min-h-dvh xl:h-screen flex flex-col bg-[#F8FAFC] font-sans xl:overflow-hidden text-slate-800">
     {{-- Notification Toast (Top Right - Unified Single Toast) --}}
     @if ($toastMessage)
         <div
@@ -11,7 +11,7 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 translate-y-2"
-            class="fixed top-4 right-4 z-50 flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
+            class="fixed top-4 inset-x-4 sm:inset-x-auto sm:right-4 z-50 sm:max-w-sm flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-2xl shadow-xl border border-slate-800"
         >
             <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
             <span>{{ $toastMessage }}</span>
@@ -20,21 +20,22 @@
     @endif
 
     {{-- Top KDS Header --}}
-    <header class="shrink-0 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 shadow-2xs z-30">
-        <div class="max-w-[1720px] h-full mx-auto flex items-center justify-between gap-4">
+    <header class="shrink-0 h-16 bg-white border-b border-slate-200 px-3.5 sm:px-6 shadow-2xs z-30">
+        <div class="max-w-[1720px] h-full mx-auto flex items-center justify-between gap-2 sm:gap-4">
             {{-- Left: Logo, Module Title & Live Indicator --}}
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <a href="{{ route('portal') }}" wire:navigate class="shrink-0 focus:outline-none">
                     <img
                         src="{{ asset('assets/img/NongkrongId-blue.svg') }}"
                         alt="Nongkrong.id"
-                        class="h-7 w-auto object-contain shrink-0 select-none"
+                        class="h-6 sm:h-7 w-auto object-contain shrink-0 select-none"
                     />
                 </a>
                 <span class="w-px h-5 bg-slate-200 shrink-0"></span>
-                <div class="flex items-center gap-2 min-w-0">
-                    <h1 class="text-xs sm:text-sm font-black text-slate-900 tracking-tight whitespace-nowrap">
-                        Kanban Pesanan
+                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <h1 class="text-xs sm:text-sm font-black text-slate-900 tracking-tight whitespace-nowrap truncate">
+                        <span class="sm:hidden">Kanban</span>
+                        <span class="hidden sm:inline">Kanban Pesanan</span>
                     </h1>
                     <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold shrink-0">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -81,7 +82,7 @@
                     type="button"
                     x-data="{ isFull: false }"
                     @click="if (!document.fullscreenElement) { document.documentElement.requestFullscreen(); isFull = true; } else { document.exitFullscreen(); isFull = false; }"
-                    class="h-9 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+                    class="hidden sm:flex h-9 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
                     title="Toggle Layar Penuh"
                 >
                     <x-icon name="monitor" class="w-3.5 h-3.5 text-slate-500" />
@@ -98,7 +99,7 @@
                 <button
                     type="button"
                     wire:click="confirmLogout"
-                    class="h-9 px-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+                    class="h-9 px-2.5 sm:px-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
                     title="Logout Staf Dapur"
                 >
                     <x-icon name="logout" class="w-3.5 h-3.5 text-slate-500" />
@@ -109,10 +110,37 @@
     </header>
 
     {{-- Kanban Board Grid --}}
-    <main class="flex-1 max-w-[1720px] w-full mx-auto px-4 sm:px-6 py-4 overflow-hidden">
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 h-full items-stretch min-h-0">
+    <main class="flex-1 max-w-[1720px] w-full mx-auto px-3.5 sm:px-6 py-4 xl:overflow-hidden">
+        {{-- Mobile Filter Tabs (< sm, matches desktop tabs at sm+) --}}
+        <div class="sm:hidden mb-3 flex items-center justify-between gap-2">
+            <div class="inline-flex w-full p-1 rounded-xl bg-white border border-slate-200 text-xs font-bold shadow-2xs overflow-x-auto no-scrollbar">
+                <button
+                    type="button"
+                    wire:click="setFilter('all')"
+                    class="flex-1 px-2.5 py-2 rounded-lg transition cursor-pointer whitespace-nowrap {{ $activeFilter === 'all' ? 'bg-brand-blue text-white shadow-xs font-black' : 'text-slate-600 hover:text-slate-900' }}"
+                >
+                    Semua ({{ $allCount }})
+                </button>
+                <button
+                    type="button"
+                    wire:click="setFilter('dine-in')"
+                    class="flex-1 px-2.5 py-2 rounded-lg transition cursor-pointer whitespace-nowrap {{ $activeFilter === 'dine-in' ? 'bg-brand-blue text-white shadow-xs font-black' : 'text-slate-600 hover:text-slate-900' }}"
+                >
+                    Dine-In ({{ $dineInCount }})
+                </button>
+                <button
+                    type="button"
+                    wire:click="setFilter('takeaway')"
+                    class="flex-1 px-2.5 py-2 rounded-lg transition cursor-pointer whitespace-nowrap {{ $activeFilter === 'takeaway' ? 'bg-brand-blue text-white shadow-xs font-black' : 'text-slate-600 hover:text-slate-900' }}"
+                >
+                    Takeaway ({{ $takeawayCount }})
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:h-full items-stretch xl:min-h-0">
             {{-- Column 1: Pesanan Masuk (Pending) --}}
-            <div class="flex flex-col h-full min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs overflow-hidden">
+            <div class="flex flex-col xl:h-full xl:min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs xl:overflow-hidden">
                 {{-- Column Header --}}
                 <div class="shrink-0 flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                     <div class="flex items-center gap-2">
@@ -232,7 +260,7 @@
             </div>
 
             {{-- Column 2: Sedang Diracik (In Progress) --}}
-            <div class="flex flex-col h-full min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs overflow-hidden">
+            <div class="flex flex-col xl:h-full xl:min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs xl:overflow-hidden">
                 {{-- Column Header --}}
                 <div class="shrink-0 flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                     <div class="flex items-center gap-2">
@@ -330,7 +358,7 @@
             </div>
 
             {{-- Column 3: Siap Disajikan (Ready) --}}
-            <div class="flex flex-col h-full min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs overflow-hidden">
+            <div class="flex flex-col xl:h-full xl:min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs xl:overflow-hidden">
                 {{-- Column Header --}}
                 <div class="shrink-0 flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                     <div class="flex items-center gap-2">
@@ -418,7 +446,7 @@
             </div>
 
             {{-- Column 4: Selesai (Completed History) --}}
-            <div class="flex flex-col h-full min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs overflow-hidden">
+            <div class="flex flex-col xl:h-full xl:min-h-0 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs xl:overflow-hidden">
                 {{-- Column Header --}}
                 <div class="shrink-0 flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                     <div class="flex items-center gap-2">
@@ -436,7 +464,7 @@
                 </div>
 
                 {{-- Column Cards --}}
-                <div class="flex-1 min-h-0 space-y-2.5 overflow-y-auto pr-1">
+                <div class="max-h-[360px] xl:max-h-none xl:flex-1 xl:min-h-0 space-y-2.5 overflow-y-auto pr-1">
                     @forelse ($completedOrders as $order)
                         <div class="bg-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 shadow-2xs space-y-2 transition">
                             <div class="flex items-center justify-between">
@@ -484,7 +512,7 @@
     {{-- Logout Confirmation Modal --}}
     @if ($showLogoutModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border border-slate-200 max-w-sm w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center">
+            <div class="bg-white rounded-3xl border border-slate-200 max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center max-h-[92dvh] overflow-y-auto">
                 <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto">
                     <x-icon name="logout" class="w-6 h-6 text-slate-700" />
                 </div>

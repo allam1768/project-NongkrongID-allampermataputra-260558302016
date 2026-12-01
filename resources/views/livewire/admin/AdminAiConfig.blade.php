@@ -6,7 +6,7 @@
     @include('livewire.admin.partials.sidebar')
 
     {{-- Main Content --}}
-    <main class="flex-1 p-5 sm:p-8 overflow-y-auto lg:h-screen">
+    <main class="flex-1 p-4 sm:p-8 overflow-y-auto lg:h-screen">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-slate-200">
             <div>
@@ -26,14 +26,14 @@
         {{-- Dual Column Tuning Workspace --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
             {{-- Left Column: Config & Persona (6 cols) --}}
-            <div class="lg:col-span-6 bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-xs space-y-5">
+            <div class="lg:col-span-6 bg-white p-4 sm:p-6 rounded-3xl border-2 border-slate-200 shadow-xs space-y-5">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <h2 class="text-sm font-black text-slate-900">Parameter Model & Persona</h2>
                     <span class="text-xs font-mono font-bold text-slate-400">v1.5-flash</span>
                 </div>
 
                 {{-- Model & Tone --}}
-                <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
                         <label class="block font-bold text-slate-500 mb-1">Model Engine</label>
                         <select
@@ -94,21 +94,21 @@
                         <button
                             type="button"
                             wire:click="$set('upsellStrategy', 'soft')"
-                            class="py-2 rounded-xl border-2 text-[11px] font-bold transition cursor-pointer {{ $upsellStrategy === 'soft' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-slate-50 text-slate-600 border-slate-200' }}"
+                            class="min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl border-2 text-[11px] font-bold transition cursor-pointer flex items-center justify-center text-center leading-tight {{ $upsellStrategy === 'soft' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-slate-50 text-slate-600 border-slate-200' }}"
                         >
                             Halus (Soft)
                         </button>
                         <button
                             type="button"
                             wire:click="$set('upsellStrategy', 'balanced')"
-                            class="py-2 rounded-xl border-2 text-[11px] font-bold transition cursor-pointer {{ $upsellStrategy === 'balanced' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-slate-50 text-slate-600 border-slate-200' }}"
+                            class="min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl border-2 text-[11px] font-bold transition cursor-pointer flex items-center justify-center text-center leading-tight {{ $upsellStrategy === 'balanced' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-slate-50 text-slate-600 border-slate-200' }}"
                         >
                             Seimbang
                         </button>
                         <button
                             type="button"
                             wire:click="$set('upsellStrategy', 'proactive')"
-                            class="py-2 rounded-xl border-2 text-[11px] font-bold transition cursor-pointer {{ $upsellStrategy === 'proactive' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-slate-50 text-slate-600 border-slate-200' }}"
+                            class="min-h-[42px] sm:min-h-0 py-2 px-1.5 sm:px-2 rounded-xl border-2 text-[11px] font-bold transition cursor-pointer flex items-center justify-center text-center leading-tight {{ $upsellStrategy === 'proactive' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-slate-50 text-slate-600 border-slate-200' }}"
                         >
                             Proaktif
                         </button>
@@ -153,7 +153,7 @@
             </div>
 
             {{-- Right Column: Interactive Chat Simulator (6 cols) --}}
-            <div class="lg:col-span-6 bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-xs flex flex-col h-[580px]">
+            <div class="lg:col-span-6 bg-white p-4 sm:p-6 rounded-3xl border-2 border-slate-200 shadow-xs flex flex-col h-[460px] sm:h-[540px] lg:h-[580px]">
                 {{-- Simulator Header --}}
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                     <div class="flex items-center gap-2">
@@ -236,7 +236,7 @@
                         type="submit"
                         wire:loading.attr="disabled"
                         wire:target="sendTestPrompt"
-                        class="shrink-0 h-11 px-5 min-w-[110px] bg-brand-blue hover:bg-[#003da1] disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-xl text-xs font-black transition cursor-pointer shadow-xs active:scale-98 flex items-center justify-center"
+                        class="shrink-0 h-11 px-3.5 sm:px-5 sm:min-w-[110px] bg-brand-blue hover:bg-[#003da1] disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-xl text-xs font-black transition cursor-pointer shadow-xs active:scale-98 flex items-center justify-center"
                     >
                         <span wire:loading.remove wire:target="sendTestPrompt" class="inline-flex items-center justify-center gap-1.5">
                             <span>Kirim</span>

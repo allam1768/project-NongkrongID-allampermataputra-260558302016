@@ -14,7 +14,7 @@
 
         {{-- Dialog Box (Mobile Bottom-Sheet, Desktop Centered Modal) --}}
         <div
-            class="relative w-full max-w-none sm:max-w-lg bg-white rounded-t-[28px] sm:rounded-3xl p-5 sm:p-7 shadow-2xl border-t-2 sm:border-2 border-slate-200 z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+            class="relative w-full max-w-none sm:max-w-lg bg-white rounded-t-[28px] sm:rounded-3xl p-5 sm:p-7 shadow-2xl border-t-2 sm:border-2 border-slate-200 z-10 space-y-4 max-h-[92dvh] overflow-y-auto"
             @click.stop
         >
             {{-- Mobile Drag Handle --}}
@@ -28,7 +28,7 @@
                 <button
                     type="button"
                     wire:click="closeCreateModal"
-                    class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer text-sm font-bold"
+                    class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer text-sm font-bold shrink-0"
                     title="Tutup"
                 >
                     <x-icon name="close" class="w-4 h-4" />

@@ -31,7 +31,7 @@
         x-transition:leave="ease-in duration-200"
         x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
         x-transition:leave-end="opacity-0 translate-y-full sm:translate-y-0 sm:scale-95"
-        class="relative w-full max-w-none sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl rounded-b-none sm:rounded-b-3xl pt-7 pb-8 px-6 sm:px-8 shadow-[0_0_40px_-10px_rgba(0,0,0,0.2)] border-t sm:border border-slate-100 z-10 transition-all select-auto overflow-hidden"
+        class="relative w-full max-w-none sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl rounded-b-none sm:rounded-b-3xl pt-7 pb-8 px-6 sm:px-8 shadow-[0_0_40px_-10px_rgba(0,0,0,0.2)] border-t sm:border border-slate-100 z-10 transition-all select-auto max-h-[92dvh] overflow-y-auto"
         @click.stop
     >
         {{-- Close Button --}}
@@ -132,7 +132,7 @@
                     <button
                         type="button"
                         @click="show = !show"
-                        class="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 transition-colors focus:outline-none cursor-pointer"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors focus:outline-none cursor-pointer"
                         tabindex="-1"
                         :title="show ? 'Sembunyikan sandi' : 'Lihat sandi'"
                         :aria-label="show ? 'Sembunyikan sandi' : 'Lihat sandi'"

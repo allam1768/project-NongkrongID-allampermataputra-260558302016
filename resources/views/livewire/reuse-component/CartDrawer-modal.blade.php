@@ -12,7 +12,7 @@
         ></div>
 
         <div
-            class="relative w-full max-w-lg bg-white rounded-t-[28px] rounded-b-none shadow-2xl border-t border-slate-100 z-10 overflow-hidden flex flex-col max-h-[85vh] animate-sheet-up"
+            class="relative w-full max-w-lg bg-white rounded-t-[28px] rounded-b-none shadow-2xl border-t border-slate-100 z-10 overflow-hidden flex flex-col max-h-[90dvh] animate-sheet-up"
             @click.stop
         >
             {{-- Mobile Drag Handle Pill --}}
@@ -32,7 +32,7 @@
                 <button
                     type="button"
                     wire:click="closeCart"
-                    class="text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                    class="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
                 >
                     <x-icon name="close" class="w-4 h-4" />
                 </button>
@@ -55,10 +55,10 @@
                                 {{ $item['formatted_subtotal'] ?? ('Rp '.number_format((float) ($item['subtotal'] ?? 0), 0, ',', '.')) }}
                             </div>
                         </div>
-                        <div class="flex items-center gap-2 bg-white border border-[#CBD5E1] rounded-lg px-2 py-1">
-                            <button type="button" wire:click="decreaseItem('{{ $key }}')" class="text-brand-blue font-bold text-xs cursor-pointer">-</button>
-                            <span class="text-xs font-bold text-slate-800">{{ $item['quantity'] }}</span>
-                            <button type="button" wire:click="increaseItem('{{ $key }}')" class="text-brand-blue font-bold text-xs cursor-pointer">+</button>
+                        <div class="flex items-center gap-1.5 bg-white border border-[#CBD5E1] rounded-lg px-1.5 py-0.5 shrink-0">
+                            <button type="button" wire:click="decreaseItem('{{ $key }}')" class="w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center text-brand-blue font-bold text-xs cursor-pointer rounded hover:bg-slate-50">-</button>
+                            <span class="text-xs font-bold text-slate-800 min-w-4 text-center">{{ $item['quantity'] }}</span>
+                            <button type="button" wire:click="increaseItem('{{ $key }}')" class="w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center text-brand-blue font-bold text-xs cursor-pointer rounded hover:bg-slate-50">+</button>
                         </div>
                     </div>
                 @empty

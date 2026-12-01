@@ -6,7 +6,7 @@
     @include('livewire.admin.partials.sidebar')
 
     {{-- Main Content --}}
-    <main class="flex-1 p-5 sm:p-8 overflow-y-auto lg:h-screen">
+    <main class="flex-1 p-4 sm:p-8 overflow-y-auto lg:h-screen">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-slate-200">
             <div>
@@ -18,7 +18,7 @@
             <button
                 type="button"
                 wire:click="openCreateModal"
-                class="px-4 py-2.5 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto"
+                class="w-full sm:w-auto justify-center px-4 py-2.5 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs cursor-pointer shrink-0"
             >
                 <x-icon name="plus" class="w-4 h-4 text-white" />
                 <span>Tambah Karyawan Baru</span>
@@ -105,7 +105,7 @@
         {{-- Table Container --}}
         <div class="mt-6 bg-white rounded-3xl border-2 border-slate-200 shadow-xs overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
+                <table class="w-full min-w-[700px] text-left border-collapse">
                     <thead>
                         <tr class="border-b-2 border-slate-100 bg-slate-50/75 text-[11px] font-black text-slate-400 uppercase tracking-wider">
                             <th class="py-3.5 px-5">Nama Karyawan</th>
@@ -197,7 +197,7 @@
     {{-- Form Modal (Create / Edit) --}}
     @if ($showFormModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150 max-h-[92dvh] overflow-y-auto">
                 <div class="flex items-center justify-between pb-3 border-b-2 border-slate-100">
                     <h3 class="text-base font-black text-slate-900">
                         {{ $userId ? 'Edit Akun Karyawan' : 'Tambah Karyawan Baru' }}
@@ -205,7 +205,7 @@
                     <button
                         type="button"
                         wire:click="closeFormModal"
-                        class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-black cursor-pointer text-sm"
+                        class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-black cursor-pointer text-sm shrink-0"
                     >
                         ✕
                     </button>
@@ -293,7 +293,7 @@
     {{-- Delete Confirmation Modal --}}
     @if ($showDeleteModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 max-h-[92dvh] overflow-y-auto">
                 <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-black mx-auto text-xl">
                     ⚠️
                 </div>

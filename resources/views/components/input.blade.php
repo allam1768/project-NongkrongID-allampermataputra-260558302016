@@ -15,7 +15,7 @@
         <button
             type="button"
             @click="show = !show"
-            class="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 opacity-60 hover:opacity-100 transition-opacity focus:outline-none cursor-pointer"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-slate-400 hover:text-slate-700 opacity-60 hover:opacity-100 transition-opacity focus:outline-none cursor-pointer"
             tabindex="-1"
             :title="show ? 'Sembunyikan password' : 'Lihat password'"
             :aria-label="show ? 'Sembunyikan password' : 'Lihat password'"

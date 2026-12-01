@@ -24,7 +24,7 @@
             <button
                 type="button"
                 @click="mobileOpen = true"
-                class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center justify-center cursor-pointer shadow-2xs active:scale-95 shrink-0"
+                class="w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center justify-center cursor-pointer shadow-2xs active:scale-95 shrink-0"
                 aria-label="Buka Menu"
                 title="Buka Menu Navigasi"
             >
@@ -100,7 +100,7 @@
                 <button
                     type="button"
                     @click="mobileOpen = false"
-                    class="lg:hidden p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
+                    class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
                     aria-label="Tutup Menu Mobile"
                     title="Tutup Menu"
                 >
@@ -292,7 +292,7 @@
     {{-- Logout Confirmation Modal --}}
     @if ($showLogoutModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-            <div class="bg-white rounded-3xl border border-slate-200 max-w-sm w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center">
+            <div class="bg-white rounded-3xl border border-slate-200 max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150 text-center max-h-[92dvh] overflow-y-auto">
                 <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto">
                     <x-icon name="logout" class="w-6 h-6 text-slate-700" />
                 </div>
