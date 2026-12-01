@@ -62,11 +62,21 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/tables', AdminTable::class)->name('admin.tables');
     Route::get('/tables/{table}/download-sticker', function (\App\Models\Table $table) {
         $path = \App\Services\QrCodeService::generateStickerForTable($table);
-        if (! \Illuminate\Support\Facades\File::exists($path)) {
-            \App\Services\QrCodeService::generateStickerWithGd($path, $table->table_number, (string) ($table->access_code ?: '7K92A'), null);
-        }
         $safeName = \Illuminate\Support\Str::slug($table->table_number);
-        return response()->download($path, "stiker-meja-{$safeName}.png");
+        if (\Illuminate\Support\Facades\File::exists($path)) {
+            return response()->download($path, "stiker-meja-{$safeName}.png");
+        }
+
+        $qrUrl = \App\Services\QrCodeService::generateForTable($table);
+        $imgData = @file_get_contents($qrUrl);
+        if ($imgData) {
+            return response($imgData, 200, [
+                'Content-Type' => 'image/png',
+                'Content-Disposition' => "attachment; filename=\"stiker-meja-{$safeName}.png\"",
+            ]);
+        }
+
+        abort(404, 'Stiker meja belum tersedia.');
     })->name('admin.tables.download-sticker');
     Route::get('/users', AdminUser::class)->name('admin.users');
     Route::get('/ai-config', AdminAiConfig::class)->name('admin.ai-config');

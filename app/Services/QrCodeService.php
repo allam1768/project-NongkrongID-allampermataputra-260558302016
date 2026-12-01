@@ -39,14 +39,36 @@ class QrCodeService
     }
 
     /**
+     * Get a writable directory for QR & sticker PNG files (falls back to /tmp on read-only serverless).
+     */
+    protected static function getWritableQrDir(): string
+    {
+        $publicDir = public_path('qrcodes');
+        if (File::isDirectory($publicDir) && is_writable($publicDir)) {
+            return $publicDir;
+        }
+        if (is_writable(public_path())) {
+            File::makeDirectory($publicDir, 0755, true);
+            if (File::isDirectory($publicDir) && is_writable($publicDir)) {
+                return $publicDir;
+            }
+        }
+
+        $tmpDir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'qrcodes';
+        if (! File::isDirectory($tmpDir)) {
+            File::makeDirectory($tmpDir, 0755, true);
+        }
+
+        return $tmpDir;
+    }
+
+    /**
      * Generate or return static QR code image URL for a cafe table.
      */
     public static function generateForTable(\App\Models\Table $table, bool $force = false): string
     {
-        $dir = public_path('qrcodes');
-        if (! File::isDirectory($dir)) {
-            File::makeDirectory($dir, 0755, true);
-        }
+        $dir = self::getWritableQrDir();
+        $isPublicDir = ($dir === public_path('qrcodes'));
 
         $safeNum = preg_replace('/[^a-zA-Z0-9_-]/', '_', $table->table_number);
         $filename = "tbl-{$table->id}-{$safeNum}.png";
@@ -65,7 +87,7 @@ class QrCodeService
 
         $targetUrl = rtrim($baseUrl, '/').'/table?qr='.$table->qr_code_token;
 
-        if (! $force && File::exists($filePath)) {
+        if (! $force && File::exists($filePath) && $isPublicDir) {
             return asset("qrcodes/{$filename}");
         }
 
@@ -75,7 +97,7 @@ class QrCodeService
             $cmd = "python3 -c \"import qrcode; qr=qrcode.QRCode(box_size=10, border=4); qr.add_data({$escapedData}); qr.make(fit=True); img=qr.make_image(fill_color='black', back_color='white'); img.save({$escapedPath})\"";
             @exec($cmd);
 
-            if (File::exists($filePath)) {
+            if (File::exists($filePath) && $isPublicDir) {
                 return asset("qrcodes/{$filename}").'?v='.time();
             }
         } catch (\Throwable $e) {
@@ -87,8 +109,10 @@ class QrCodeService
             $qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='.urlencode($targetUrl);
             $imgData = @file_get_contents($qrUrl);
             if ($imgData && strlen($imgData) > 100) {
-                File::put($filePath, $imgData);
-                return asset("qrcodes/{$filename}").'?v='.time();
+                @File::put($filePath, $imgData);
+                if ($isPublicDir) {
+                    return asset("qrcodes/{$filename}").'?v='.time();
+                }
             }
         } catch (\Throwable $e) {
             Log::debug('QrCodeService online QR fallback failed: '.$e->getMessage());
@@ -102,10 +126,7 @@ class QrCodeService
      */
     public static function generateStickerForTable(\App\Models\Table $table, bool $force = false): string
     {
-        $dir = public_path('qrcodes');
-        if (! File::isDirectory($dir)) {
-            File::makeDirectory($dir, 0755, true);
-        }
+        $dir = self::getWritableQrDir();
 
         $safeNum = preg_replace('/[^a-zA-Z0-9_-]/', '_', $table->table_number);
         $filename = "sticker-tbl-{$table->id}-{$safeNum}.png";
