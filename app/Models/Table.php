@@ -61,10 +61,17 @@ class Table extends Model
      */
     public static function resetStaleTablesAfterMidnight(): int
     {
-        $appTimezone = config('app.timezone', 'UTC');
-        $todayMidnight = now('Asia/Jakarta')->startOfDay()->setTimezone($appTimezone);
+        $jakartaNow = now('Asia/Jakarta');
+        $flagPath = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'tables_reset_' . $jakartaNow->toDateString() . '.flag';
 
-        return self::where('status', '!=', 'available')
+        if (! app()->runningUnitTests() && file_exists($flagPath)) {
+            return 0;
+        }
+
+        $appTimezone = config('app.timezone', 'UTC');
+        $todayMidnight = $jakartaNow->copy()->startOfDay()->setTimezone($appTimezone);
+
+        $affected = self::where('status', '!=', 'available')
             ->where(function ($query) use ($todayMidnight) {
                 $query->where('updated_at', '<', $todayMidnight)
                     ->orWhereNull('updated_at');
@@ -73,6 +80,12 @@ class Table extends Model
                 'status' => 'available',
                 'updated_at' => now(),
             ]);
+
+        if (! app()->runningUnitTests()) {
+            @file_put_contents($flagPath, (string) time());
+        }
+
+        return $affected;
     }
 
     public function activeOrder(): ?Order
