@@ -134,4 +134,28 @@ class AdminTableTest extends TestCase
             ->assertSet('selectedTableNumber', '01')
             ->assertSet('showSuccessModal', true);
     }
+
+    public function test_stale_tables_from_before_midnight_auto_reset_to_available(): void
+    {
+        $yesterdayTable = Table::where('table_number', '01')->first();
+        $todayTable = Table::where('table_number', '02')->first();
+
+        $yesterdayTimestamp = now('Asia/Jakarta')->startOfDay()->subHour()->setTimezone(config('app.timezone', 'UTC'));
+        $todayTimestamp = now('Asia/Jakarta')->startOfDay()->addMinute()->setTimezone(config('app.timezone', 'UTC'));
+
+        Table::where('id', $yesterdayTable->id)->update([
+            'status' => 'dirty',
+            'updated_at' => $yesterdayTimestamp,
+        ]);
+
+        Table::where('id', $todayTable->id)->update([
+            'status' => 'occupied',
+            'updated_at' => $todayTimestamp,
+        ]);
+
+        Livewire::test(TableSelection::class);
+
+        $this->assertEquals('available', $yesterdayTable->fresh()->status);
+        $this->assertEquals('occupied', $todayTable->fresh()->status);
+    }
 }

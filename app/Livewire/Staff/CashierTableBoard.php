@@ -262,6 +262,8 @@ class CashierTableBoard extends Component
 
     public function render()
     {
+        Table::resetStaleTablesAfterMidnight();
+
         $pendingCashOrders = Order::with(['table', 'orderItems.menu'])
             ->where('payment_method', 'cash')
             ->where('payment_status', 'unpaid')

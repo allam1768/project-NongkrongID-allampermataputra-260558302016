@@ -55,6 +55,26 @@ class Table extends Model
         return $this->update(['status' => 'occupied']);
     }
 
+    /**
+     * Automatically reset any non-available tables back to 'available'
+     * once 00:00 WIB (Asia/Jakarta) has passed since their last update.
+     */
+    public static function resetStaleTablesAfterMidnight(): int
+    {
+        $appTimezone = config('app.timezone', 'UTC');
+        $todayMidnight = now('Asia/Jakarta')->startOfDay()->setTimezone($appTimezone);
+
+        return self::where('status', '!=', 'available')
+            ->where(function ($query) use ($todayMidnight) {
+                $query->where('updated_at', '<', $todayMidnight)
+                    ->orWhereNull('updated_at');
+            })
+            ->update([
+                'status' => 'available',
+                'updated_at' => now(),
+            ]);
+    }
+
     public function activeOrder(): ?Order
     {
         return $this->orders->first();

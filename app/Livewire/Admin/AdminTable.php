@@ -233,6 +233,8 @@ class AdminTable extends Component
 
     public function render()
     {
+        Table::resetStaleTablesAfterMidnight();
+
         $query = Table::query();
 
         if ($this->statusFilter !== 'all') {

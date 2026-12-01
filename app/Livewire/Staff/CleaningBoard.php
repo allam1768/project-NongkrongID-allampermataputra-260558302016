@@ -93,6 +93,8 @@ class CleaningBoard extends Component
 
     public function render()
     {
+        Table::resetStaleTablesAfterMidnight();
+
         $query = Table::with(['orders' => function ($q) {
             $q->latest()->limit(1);
         }]);

@@ -485,6 +485,8 @@ class Portal extends Component
      */
     public function render()
     {
+        Table::resetStaleTablesAfterMidnight();
+
         $availableTables = Table::select('id', 'table_number', 'capacity', 'status', 'qr_code_token', 'access_code')
             ->where('status', 'available')
             ->orderBy('table_number')
