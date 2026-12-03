@@ -7,6 +7,7 @@ use App\Livewire\Admin\AdminAnalytics;
 use App\Livewire\Admin\AdminMenu;
 use App\Livewire\Admin\AdminTable;
 use App\Livewire\Admin\AdminUser;
+use App\Livewire\Admin\AdminWorkspace;
 use App\Livewire\Login\Portal;
 use App\Livewire\SplashScreen;
 use App\Livewire\Staff\CashierRegister;
@@ -80,6 +81,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     })->name('admin.tables.download-sticker');
     Route::get('/users', AdminUser::class)->name('admin.users');
     Route::get('/ai-config', AdminAiConfig::class)->name('admin.ai-config');
+    Route::get('/workspace/{role?}', AdminWorkspace::class)->name('admin.workspace');
 });
 
 // 8. Midtrans Webhook Callback

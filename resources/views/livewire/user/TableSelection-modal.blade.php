@@ -36,8 +36,9 @@
                 }
             };
             const onScanSuccess = (decoded) => {
-                if (navigator.vibrate) navigator.vibrate(50);
+                if (this.scanLocked) return;
                 this.scanLocked = true;
+                if (navigator.vibrate) navigator.vibrate(50);
                 this.stopCameraStream();
                 $wire.scanQrTable(decoded);
             };

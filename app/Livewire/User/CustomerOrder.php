@@ -9,6 +9,7 @@ use App\Models\OrderItem;
 use App\Models\Table;
 use App\Services\MidtransService;
 use App\Services\QrCodeService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
@@ -134,6 +135,19 @@ class CustomerOrder extends Component
      */
     public function mount(): void
     {
+        if (! session()->has('table_id') && request()->boolean('admin_preview') && Auth::check() && Auth::user()?->role === 'admin') {
+            $previewTable = Table::where('status', 'available')->orderBy('table_number')->first()
+                ?? Table::orderBy('table_number')->first();
+            if ($previewTable) {
+                session([
+                    'table_id' => $previewTable->id,
+                    'table_number' => $previewTable->table_number,
+                    'access_code' => $previewTable->access_code,
+                    'customer_name' => session('customer_name') ?: 'Pratinjau Admin',
+                ]);
+            }
+        }
+
         if (! session()->has('table_id')) {
             session()->flash('warning', 'Silakan pilih meja terlebih dahulu sebelum memesan.');
             $this->redirectRoute('portal', navigate: true);
@@ -655,6 +669,14 @@ class CustomerOrder extends Component
         $this->autoCheckPayment = ! $this->autoCheckPayment;
         $status = $this->autoCheckPayment ? 'diaktifkan' : 'dijeda';
         $this->triggerToast("Auto-cek pembayaran {$status}.");
+    }
+
+    /**
+     * Trigger a manual payment status check from user button click without interfering with background polling UI.
+     */
+    public function manualCheckPaymentStatus(): void
+    {
+        $this->checkPaymentStatus(true);
     }
 
     /**

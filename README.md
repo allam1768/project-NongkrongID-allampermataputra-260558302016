@@ -10,7 +10,7 @@
 > **Tugas Final Project Semester 1 — Web Development & Pemrograman Web**  
 > Aplikasi Web Manajemen Kafe Modern All-in-One: Integrasi Self-Ordering Meja dengan QR Code, Point of Sale (POS) Kasir, Kitchen Kanban Board, Cleaning Board, Konsultasi AI Barista, dan Pembayaran Digital QRIS Midtrans.
 
-🌐 **Live Demo Aplikasi:** [https://nongkrong-id-three.vercel.app](https://nongkrong-id-three.vercel.app)
+🌐 **Live Demo Aplikasi:** [https://nongkrong.putraaalabs.my.id](https://nongkrong.putraaalabs.my.id)
 
 ---
 

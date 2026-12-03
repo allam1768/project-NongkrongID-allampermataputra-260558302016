@@ -181,7 +181,6 @@ class TableSelection extends Component
 
         $this->showScannerModal = false;
         $this->applySelectedTable($table);
-        $this->redirectRoute('customer.order', navigate: true);
     }
 
     /**

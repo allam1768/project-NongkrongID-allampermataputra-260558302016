@@ -144,92 +144,29 @@
                         </div>
                     </div>
 
-                    {{-- Auto Cek Status Card --}}
-                    <div class="mb-4 p-3 bg-slate-50 border border-slate-200/90 rounded-2xl flex items-center justify-between gap-3 text-left">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="relative flex items-center justify-center w-8 h-8 rounded-xl {{ $autoCheckPayment ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-200 text-slate-500' }} shrink-0">
-                                @if ($autoCheckPayment)
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-xl bg-emerald-400 opacity-30"></span>
-                                    <x-icon name="refresh" class="w-4 h-4 animate-spin text-emerald-600" style="animation-duration: 3s;" />
-                                @else
-                                    <x-icon name="alert-circle" class="w-4 h-4 text-slate-500" />
-                                @endif
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-bold text-slate-800">Auto Cek Transaksi</span>
-                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-black {{ $autoCheckPayment ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">
-                                        {{ $autoCheckPayment ? '● Aktif' : 'Nonaktif' }}
-                                    </span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 truncate">
-                                    {{ $autoCheckPayment ? 'Mengecek otomatis setiap 3 detik' : 'Pemeriksaan otomatis dijeda' }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <button
-                            type="button"
-                            wire:click="toggleAutoCheck"
-                            class="shrink-0 px-3 py-1.5 text-[11px] font-bold rounded-xl border transition cursor-pointer active:scale-95 {{ $autoCheckPayment ? 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100' : 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' }}"
-                        >
-                            {{ $autoCheckPayment ? 'Jeda' : 'Aktifkan' }}
-                        </button>
-                    </div>
-
                     {{-- Action Buttons --}}
                     <div class="space-y-2 mt-4">
-                        {{-- Tombol Cek Transaksi Manual --}}
+                        {{-- Tombol Cek Transaksi Manual (tidak ikut disabled saat auto-poll latar belakang) --}}
                         <button
                             type="button"
-                            wire:click="checkPaymentStatus(true)"
+                            wire:click="manualCheckPaymentStatus"
                             wire:loading.attr="disabled"
+                            wire:target="manualCheckPaymentStatus"
                             id="btn-check-transaction"
                             class="w-full h-11 bg-brand-blue hover:bg-[#003da1] text-white rounded-full font-bold text-xs cursor-pointer shadow-md flex items-center justify-center gap-2 transition active:scale-95 disabled:opacity-75 disabled:cursor-wait"
                         >
-                            <span wire:loading.remove wire:target="checkPaymentStatus" class="inline-flex items-center gap-2">
+                            <span wire:loading.remove wire:target="manualCheckPaymentStatus" class="inline-flex items-center gap-2">
                                 <x-icon name="refresh" class="w-4 h-4 text-white" />
                                 <span>Cek Status Transaksi</span>
                             </span>
-                            <span wire:loading.inline-flex wire:target="checkPaymentStatus" class="items-center gap-2" style="display: none;">
+                            <span wire:loading.inline-flex wire:target="manualCheckPaymentStatus" class="items-center gap-2" style="display: none;">
                                 <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
-                                <span>Sedang Mengecek Transaksi...</span>
+                                <span>Mengecek Transaksi...</span>
                             </span>
                         </button>
-
-                        <button
-                            type="button"
-                            wire:click="simulatePaymentSuccess"
-                            id="btn-simulate-qris-paid"
-                            class="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-xs cursor-pointer shadow-sm flex items-center justify-center gap-2 transition active:scale-95"
-                        >
-                            <x-icon name="check" class="w-4 h-4 text-white" />
-                            <span>Simulasikan Pembayaran Berhasil (Instant Backup)</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            wire:click="goToTracking"
-                            class="w-full h-10 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
-                        >
-                            <span>Pantau Status Pesanan (Live Tracking)</span>
-                            <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-600" />
-                        </button>
-
-                        @if ($placedSnapToken)
-                            <button
-                                type="button"
-                                @click="openMidtrans('{{ $placedSnapToken }}')"
-                                id="btn-midtrans-snap-pay"
-                                class="w-full py-2.5 px-4 bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue border border-brand-blue/30 rounded-xl text-xs font-bold transition active:scale-98 flex items-center justify-center gap-2 cursor-pointer mt-2"
-                            >
-                                <x-icon name="credit-card" class="w-4 h-4 text-brand-blue" />
-                                <span>Buka Pop-up Pembayaran (GoPay / BCA / E-Wallet)</span>
-                            </button>
-                        @endif
                     </div>
                 @else
                     {{-- CASH TICKET (Scan-to-Pay) State --}}
@@ -294,79 +231,28 @@
                         </div>
                     </div>
 
-                    {{-- Auto Cek Status Card for Cash --}}
-                    <div class="mb-4 p-3 bg-slate-50 border border-slate-200/90 rounded-2xl flex items-center justify-between gap-3 text-left">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="relative flex items-center justify-center w-8 h-8 rounded-xl {{ $autoCheckPayment ? 'bg-amber-100 text-amber-600' : 'bg-slate-200 text-slate-500' }} shrink-0">
-                                @if ($autoCheckPayment)
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-xl bg-amber-400 opacity-30"></span>
-                                    <x-icon name="refresh" class="w-4 h-4 animate-spin text-amber-600" style="animation-duration: 3s;" />
-                                @else
-                                    <x-icon name="alert-circle" class="w-4 h-4 text-slate-500" />
-                                @endif
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-bold text-slate-800">Auto Cek Kasir</span>
-                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-black {{ $autoCheckPayment ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-600' }}">
-                                        {{ $autoCheckPayment ? '● Aktif' : 'Nonaktif' }}
-                                    </span>
-                                </div>
-                                <p class="text-[11px] text-slate-500 truncate">
-                                    {{ $autoCheckPayment ? 'Mengecek konfirmasi kasir otomatis' : 'Pemeriksaan kasir dijeda' }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <button
-                            type="button"
-                            wire:click="toggleAutoCheck"
-                            class="shrink-0 px-3 py-1.5 text-[11px] font-bold rounded-xl border transition cursor-pointer active:scale-95 {{ $autoCheckPayment ? 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100' : 'bg-amber-600 text-white border-amber-600 hover:bg-amber-700' }}"
-                        >
-                            {{ $autoCheckPayment ? 'Jeda' : 'Aktifkan' }}
-                        </button>
-                    </div>
-
                     {{-- Action Buttons for Cash Ticket --}}
                     <div class="space-y-2 mt-4">
-                        {{-- Tombol Cek Transaksi Kasir Manual --}}
+                        {{-- Tombol Cek Transaksi Kasir Manual (tidak ikut disabled saat auto-poll) --}}
                         <button
                             type="button"
-                            wire:click="checkPaymentStatus(true)"
+                            wire:click="manualCheckPaymentStatus"
                             wire:loading.attr="disabled"
+                            wire:target="manualCheckPaymentStatus"
                             id="btn-check-cash-status"
                             class="w-full min-h-11 py-2.5 px-4 bg-brand-blue hover:bg-[#003da1] text-white rounded-full font-bold text-xs cursor-pointer shadow-md flex items-center justify-center gap-2 transition active:scale-95 disabled:opacity-75 disabled:cursor-wait"
                         >
-                            <span wire:loading.remove wire:target="checkPaymentStatus" class="inline-flex items-center gap-2">
+                            <span wire:loading.remove wire:target="manualCheckPaymentStatus" class="inline-flex items-center gap-2">
                                 <x-icon name="refresh" class="w-4 h-4 text-white shrink-0" />
                                 <span>Cek Status Transaksi</span>
                             </span>
-                            <span wire:loading.inline-flex wire:target="checkPaymentStatus" class="items-center gap-2" style="display: none;">
+                            <span wire:loading.inline-flex wire:target="manualCheckPaymentStatus" class="items-center gap-2" style="display: none;">
                                 <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                                 <span>Mengecek Kasir...</span>
                             </span>
-                        </button>
-
-                        <button
-                            type="button"
-                            wire:click="simulatePaymentSuccess"
-                            id="btn-simulate-cash-paid"
-                            class="w-full min-h-11 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-xs cursor-pointer shadow-sm flex items-center justify-center gap-2 transition active:scale-95 text-center leading-snug"
-                        >
-                            <x-icon name="check" class="w-4 h-4 text-white shrink-0" />
-                            <span>Simulasikan Kasir Menerima Tunai (Instant Backup)</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            wire:click="goToTracking"
-                            class="w-full min-h-10 py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
-                        >
-                            <span>Pantau Status Pesanan (Live Tracking)</span>
-                            <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-600" />
                         </button>
                     </div>
                 @endif

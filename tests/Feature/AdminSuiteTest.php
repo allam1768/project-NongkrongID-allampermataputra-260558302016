@@ -267,4 +267,55 @@ class AdminSuiteTest extends TestCase
             'is_available' => false,
         ]);
     }
+
+    public function test_admin_workspace_keeps_sidebar_and_renders_role_mini_window(): void
+    {
+        $guestResponse = $this->get(route('admin.workspace', ['role' => 'kitchen']));
+        $guestResponse->assertRedirect(route('portal'));
+
+        $cashier = User::create([
+            'name' => 'Kasir Test',
+            'email' => 'kasir-ws@smartcafe.id',
+            'password' => bcrypt('password123'),
+            'role' => 'cashier',
+        ]);
+        $this->actingAs($cashier)
+            ->get(route('admin.workspace', ['role' => 'kitchen']))
+            ->assertStatus(403);
+
+        $cases = [
+            'kitchen' => [
+                'title' => 'Kitchen Kanban KDS',
+                'url' => route('staff.kitchen-board'),
+            ],
+            'cashier' => [
+                'title' => 'Kasir Walk-in POS',
+                'url' => route('staff.cashier-tables'),
+            ],
+            'cleaner' => [
+                'title' => 'Tim Kebersihan',
+                'url' => route('staff.cleaning-board'),
+            ],
+            'customer' => [
+                'title' => 'Katalog Tamu (Meja)',
+                'url' => route('customer.order', ['admin_preview' => 1]),
+            ],
+        ];
+
+        foreach ($cases as $roleKey => $meta) {
+            $response = $this->actingAs($this->admin)->get(route('admin.workspace', ['role' => $roleKey]));
+            $response->assertStatus(200);
+            $response->assertSee('Executive Dashboard');
+            $response->assertSee('Mini Window');
+            $response->assertSee($meta['title'], false);
+            $response->assertSee($meta['url'], false);
+        }
+
+        // Direct preview inside iframe does not bounce Admin away to portal
+        $this->actingAs($this->admin)
+            ->withSession([])
+            ->get(route('customer.order', ['admin_preview' => 1]))
+            ->assertStatus(200)
+            ->assertSee('Caramel Macchiato');
+    }
 }

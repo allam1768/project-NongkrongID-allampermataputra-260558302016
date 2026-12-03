@@ -6,6 +6,12 @@
         }
         return request()->routeIs($routeName);
     };
+    $isRoleWindowActive = function (string $roleKey) {
+        if (isset($this) && $this instanceof \App\Livewire\Admin\AdminWorkspace) {
+            return $this->role === $roleKey;
+        }
+        return request()->routeIs('admin.workspace') && request()->route('role', 'kitchen') === $roleKey;
+    };
 @endphp
 <div
     x-data="{
@@ -47,8 +53,8 @@
                 <span>Okupansi: <strong class="font-mono text-slate-900">{{ $occupiedCount }}/{{ $totalTables }}</strong> ({{ $occupancyPct }}%)</span>
             </div>
             <a
-                href="{{ route('customer.order') }}"
-                target="_blank"
+                href="{{ route('admin.workspace', ['role' => 'customer']) }}"
+                wire:navigate
                 class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs"
             >
                 <x-icon name="smartphone" class="w-3.5 h-3.5 text-slate-500" />
@@ -190,73 +196,60 @@
                 </nav>
             </div>
 
-            {{-- Nav Section: Operasional Staf & Dapur --}}
+            {{-- Nav Section: Operasional Staf & Dapur (Mini Window) --}}
             <div class="mt-5">
                 <div class="px-3 pb-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
                     Operasional Staf
                 </div>
                 <nav class="space-y-1 text-xs font-bold">
-                    {{-- Kitchen Kanban KDS --}}
-                    <a
-                        href="{{ route('staff.kitchen-board') }}"
-                        wire:navigate
-                        @click="mobileOpen = false"
-                        class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                    >
-                        <div class="flex items-center gap-3 min-w-0">
-                            <x-icon name="kanban" class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-slate-700" />
-                            <span class="truncate">Kitchen Kanban KDS</span>
-                        </div>
-                        <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0" />
-                    </a>
-
-                    {{-- Kasir Walk-in POS --}}
-                    <a
-                        href="{{ route('staff.cashier-tables') }}"
-                        wire:navigate
-                        @click="mobileOpen = false"
-                        class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                    >
-                        <div class="flex items-center gap-3 min-w-0">
-                            <x-icon name="monitor" class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-slate-700" />
-                            <span class="truncate">Kasir Walk-in POS</span>
-                        </div>
-                        <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0" />
-                    </a>
-
-                    {{-- Tim Kebersihan --}}
-                    <a
-                        href="{{ route('staff.cleaning-board') }}"
-                        wire:navigate
-                        @click="mobileOpen = false"
-                        class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                    >
-                        <div class="flex items-center gap-3 min-w-0">
-                            <x-icon name="brush" class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-slate-700" />
-                            <span class="truncate">Tim Kebersihan</span>
-                        </div>
-                        <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0" />
-                    </a>
+                    @foreach ([
+                        'kitchen' => ['label' => 'Kitchen Kanban KDS', 'icon' => 'kanban'],
+                        'cashier' => ['label' => 'Kasir Walk-in POS', 'icon' => 'monitor'],
+                        'cleaner' => ['label' => 'Tim Kebersihan', 'icon' => 'brush'],
+                    ] as $roleKey => $roleItem)
+                        @php $roleActive = $isRoleWindowActive($roleKey); @endphp
+                        <a
+                            href="{{ route('admin.workspace', ['role' => $roleKey]) }}"
+                            wire:navigate
+                            @click="mobileOpen = false"
+                            class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition border {{ $roleActive ? 'bg-brand-blue text-white border-blue-600 shadow-xs' : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}"
+                        >
+                            <div class="flex items-center gap-3 min-w-0">
+                                <x-icon :name="$roleItem['icon']" class="w-4 h-4 shrink-0 {{ $roleActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" />
+                                <span class="truncate">{{ $roleItem['label'] }}</span>
+                            </div>
+                            @if ($roleActive)
+                                <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                            @else
+                                <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0" />
+                            @endif
+                        </a>
+                    @endforeach
                 </nav>
             </div>
 
-            {{-- Nav Section: Pratinjau Pelanggan --}}
+            {{-- Nav Section: Pratinjau Pelanggan (Mini Window) --}}
             <div class="mt-5">
                 <div class="px-3 pb-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
                     Pratinjau Pelanggan
                 </div>
                 <nav class="space-y-1 text-xs font-bold">
+                    @php $customerActive = $isRoleWindowActive('customer'); @endphp
                     <a
-                        href="{{ route('customer.order') }}"
-                        target="_blank"
+                        href="{{ route('admin.workspace', ['role' => 'customer']) }}"
+                        wire:navigate
                         @click="mobileOpen = false"
-                        class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                        class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition border {{ $customerActive ? 'bg-brand-blue text-white border-blue-600 shadow-xs' : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}"
                     >
                         <div class="flex items-center gap-3 min-w-0">
-                            <x-icon name="smartphone" class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-slate-700" />
+                            <x-icon name="smartphone" class="w-4 h-4 shrink-0 {{ $customerActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" />
                             <span class="truncate">Katalog Tamu (Meja)</span>
                         </div>
-                        <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0" />
+                        @if ($customerActive)
+                            <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                        @else
+                            <x-icon name="arrow-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 shrink-0" />
+                        @endif
                     </a>
                 </nav>
             </div>

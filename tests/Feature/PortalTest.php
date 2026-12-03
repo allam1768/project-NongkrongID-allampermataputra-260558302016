@@ -211,6 +211,7 @@ class PortalTest extends TestCase
             ->call('openTableModal')
             ->call('scanQrTable', '01')
             ->assertHasNoErrors()
+            ->assertNoRedirect()
             ->assertSet('showTableModal', false)
             ->assertSet('showQuickOrderModal', true)
             ->assertSet('selectedTableNumber', '01')

@@ -280,23 +280,23 @@ class CustomerOrderTest extends TestCase
             ->assertSet('showOrderSuccessModal', true)
             ->assertSet('autoCheckPayment', true)
             ->assertSee('Cek Status Transaksi')
-            ->assertSee('Auto Cek Transaksi')
-            ->assertSee('● Aktif');
+            ->assertDontSee('Auto Cek Transaksi')
+            ->assertDontSee('Simulasikan Pembayaran Berhasil')
+            ->assertDontSee('Pantau Status Pesanan (Live Tracking)')
+            ->assertDontSee('Buka Pop-up Pembayaran');
 
         $orderCode = $component->get('placedOrderCode');
         $this->assertNotNull($orderCode);
 
-        // Toggle auto-check off then on
+        // Toggle auto-check off then on (background polling state)
         $component->call('toggleAutoCheck')
-            ->assertSet('autoCheckPayment', false)
-            ->assertSee('Nonaktif');
+            ->assertSet('autoCheckPayment', false);
 
         $component->call('toggleAutoCheck')
-            ->assertSet('autoCheckPayment', true)
-            ->assertSee('● Aktif');
+            ->assertSet('autoCheckPayment', true);
 
-        // Check payment manually while unpaid
-        $component->call('checkPaymentStatus', true)
+        // Check payment manually via dedicated manual handler while unpaid
+        $component->call('manualCheckPaymentStatus')
             ->assertSet('placedOrderPaid', false)
             ->assertDispatched('toast-notify');
 
@@ -307,7 +307,8 @@ class CustomerOrderTest extends TestCase
         $component->call('checkPaymentStatus')
             ->assertSet('placedOrderPaid', true)
             ->assertSee('Pesanan Berhasil Dikirim!')
-            ->assertSee('Pembayaran QRIS Terverifikasi (Lunas)');
+            ->assertSee('Pembayaran QRIS Terverifikasi (Lunas)')
+            ->assertSee('Pantau Status Pesanan (Live Tracking)');
     }
 
     public function test_customer_order_simulation_aborts_403_in_production(): void

@@ -113,6 +113,7 @@ class TableSelectionTest extends TestCase
         Livewire::test(TableSelection::class)
             ->call('scanQrTable', $table->qr_code_token)
             ->assertHasNoErrors()
+            ->assertNoRedirect()
             ->assertSet('showSuccessModal', true)
             ->assertSet('selectedTableNumber', '04')
             ->assertSessionHas('table_number', '04');
