@@ -47,4 +47,8 @@ putenv("VIEW_COMPILED_PATH={$storagePath}/framework/views");
 $_ENV['VIEW_COMPILED_PATH'] = "{$storagePath}/framework/views";
 $_SERVER['VIEW_COMPILED_PATH'] = "{$storagePath}/framework/views";
 
+// Normalize SCRIPT_NAME/PHP_SELF so Symfony/Laravel does not strip "/api" from "/api/*" routes on Vercel.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+
 require __DIR__ . '/../public/index.php';

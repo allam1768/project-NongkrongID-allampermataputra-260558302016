@@ -6,6 +6,8 @@
     cameraActive: false,
     cameraError: null,
     scanLocked: false,
+    preferredFacing: 'environment',
+    switchingCamera: false,
     initScanner() {
         if (this.scannerInstance) return;
         if (typeof Html5Qrcode === 'undefined') {
@@ -16,12 +18,12 @@
             this.startCameraStream();
         });
     },
-    startCameraStream() {
+    async startCameraStream() {
         this.cameraError = null;
         if (this.scanLocked) return;
         try {
             if (this.scannerInstance) {
-                this.stopCameraStream();
+                await this.stopCameraStream();
             }
             this.scannerInstance = new Html5Qrcode('table-modal-qr-viewport', {
                 verbose: false,
@@ -43,36 +45,37 @@
                 $wire.scanQrTable(decoded);
             };
 
-            // Detect cameras or fallback to environment / user
-            if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
-                Html5Qrcode.getCameras().then(devices => {
-                    let cam = { facingMode: 'environment' };
-                    if (devices && devices.length > 0) {
-                        let backCam = devices.find(d => /back|rear|environment/i.test(d.label));
-                        cam = backCam ? { deviceId: { exact: backCam.id } } : { deviceId: { exact: devices[0].id } };
-                    }
-                    this.scannerInstance.start(cam, config, onScanSuccess, () => {})
-                        .then(() => { this.cameraActive = true; })
-                        .catch(() => {
-                            this.scannerInstance.start({ facingMode: 'user' }, config, onScanSuccess, () => {})
-                                .then(() => { this.cameraActive = true; })
-                                .catch(err => {
-                                    console.warn('Camera error:', err);
-                                    this.cameraError = 'Izin kamera belum aktif. Gunakan tab Kode Manual di atas.';
-                                    this.cameraActive = false;
-                                });
-                        });
-                }).catch(() => {
-                    this.scannerInstance.start({ facingMode: 'user' }, config, onScanSuccess, () => {})
-                        .then(() => { this.cameraActive = true; })
-                        .catch(err => {
-                            console.warn('Camera error:', err);
-                            this.cameraError = 'Kamera tidak dapat diakses. Gunakan tab Kode Manual di atas.';
-                            this.cameraActive = false;
-                        });
-                });
-            } else {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 this.cameraError = 'Browser tidak mendukung akses kamera langsung.';
+                return;
+            }
+
+            const targetFacing = this.preferredFacing;
+            try {
+                await this.scannerInstance.start({ facingMode: { exact: targetFacing } }, config, onScanSuccess, () => {});
+                this.cameraActive = true;
+            } catch (_) {
+                try {
+                    const devices = await Html5Qrcode.getCameras();
+                    let cam = { facingMode: targetFacing };
+                    if (devices && devices.length > 0) {
+                        const pattern = targetFacing === 'environment'
+                            ? /back|rear|environment/i
+                            : /front|user|selfie|facetime/i;
+                        const matched = devices.find(d => pattern.test(d.label));
+                        if (matched) {
+                            cam = { deviceId: { exact: matched.id } };
+                        } else if (targetFacing === 'environment' && devices.length > 1) {
+                            cam = { deviceId: { exact: devices[devices.length - 1].id } };
+                        }
+                    }
+                    await this.scannerInstance.start(cam, config, onScanSuccess, () => {});
+                    this.cameraActive = true;
+                } catch (err) {
+                    console.warn('Camera error:', err);
+                    this.cameraError = 'Izin kamera belum aktif. Gunakan tab Kode Manual di atas.';
+                    this.cameraActive = false;
+                }
             }
         } catch (e) {
             console.error(e);
@@ -80,13 +83,21 @@
             this.cameraActive = false;
         }
     },
-    stopCameraStream() {
+    async toggleCameraFacing() {
+        if (this.switchingCamera) return;
+        this.switchingCamera = true;
+        this.preferredFacing = this.preferredFacing === 'environment' ? 'user' : 'environment';
+        try {
+            await this.startCameraStream();
+        } finally {
+            this.switchingCamera = false;
+        }
+    },
+    async stopCameraStream() {
         if (this.scannerInstance && this.cameraActive) {
             try {
-                this.scannerInstance.stop().then(() => {
-                    this.scannerInstance.clear();
-                    this.cameraActive = false;
-                }).catch(() => {});
+                await this.scannerInstance.stop();
+                this.scannerInstance.clear();
             } catch (e) {}
         }
         this.cameraActive = false;
@@ -243,7 +254,7 @@
                 <div x-show="cameraActive" class="absolute top-3 inset-x-0 flex justify-center pointer-events-none z-20">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-[10px] font-semibold text-white/90 font-poppins border border-white/10 shadow-xs">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Kamera Aktif</span>
+                        <span x-text="preferredFacing === 'environment' ? 'Kamera Belakang' : 'Kamera Depan'"></span>
                     </span>
                 </div>
 
@@ -253,6 +264,21 @@
                         Posisikan QR di dalam bingkai
                     </span>
                 </div>
+            </div>
+
+            {{-- Camera Switcher Button (Depan / Belakang) --}}
+            <div x-show="!scanLocked" class="mt-3 flex justify-center">
+                <button type="button" @click="toggleCameraFacing()" :disabled="switchingCamera"
+                    class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-60 text-slate-700 text-xs font-semibold font-poppins inline-flex items-center gap-1.5 cursor-pointer transition active:scale-95">
+                    <svg class="w-3.5 h-3.5 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>
+                        <path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="m18 22-3-3 3-3"/>
+                        <path d="m6 2 3 3-3 3"/>
+                    </svg>
+                    <span x-text="switchingCamera ? 'Menukar Kamera...' : (preferredFacing === 'environment' ? 'Tukar ke Kamera Depan' : 'Tukar ke Kamera Belakang')"></span>
+                </button>
             </div>
 
             {{-- Validation Error Feedback --}}
