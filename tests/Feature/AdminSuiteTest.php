@@ -154,11 +154,46 @@ class AdminSuiteTest extends TestCase
             ->set('categoryId', $this->category->id)
             ->set('price', 25000)
             ->set('description', 'Matcha Uji Jepang premium')
-            ->call('saveMenu');
+            ->set('tasteProfile', 'Matcha, Creamy, Sweet')
+            ->set('image', 'images/menus/matcha-latte.jpg')
+            ->call('saveMenu')
+            ->assertHasNoErrors();
 
         $this->assertDatabaseHas('menus', [
             'name' => 'Matcha Latte Ice',
             'price' => 25000,
+            'image' => 'images/menus/matcha-latte.jpg',
+        ]);
+    }
+
+    public function test_admin_menu_creation_requires_image(): void
+    {
+        Livewire::actingAs($this->admin)
+            ->test(AdminMenu::class)
+            ->set('name', 'Matcha Tanpa Foto')
+            ->set('categoryId', $this->category->id)
+            ->set('price', 25000)
+            ->set('image', '')
+            ->call('saveMenu')
+            ->assertHasErrors(['image' => 'required']);
+    }
+
+    public function test_admin_menu_edit_works(): void
+    {
+        Livewire::actingAs($this->admin)
+            ->test(AdminMenu::class)
+            ->call('openEditModal', $this->menu->id)
+            ->assertSet('editingMenuId', $this->menu->id)
+            ->set('name', 'Caramel Macchiato Updated')
+            ->set('price', 32000)
+            ->set('tasteProfile', 'Sweet, Caramel, Bold')
+            ->call('saveMenu')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('menus', [
+            'id' => $this->menu->id,
+            'name' => 'Caramel Macchiato Updated',
+            'price' => 32000,
         ]);
     }
 

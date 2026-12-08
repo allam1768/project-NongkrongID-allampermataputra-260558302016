@@ -24,24 +24,27 @@ class AdminMenu extends Component
 
     public bool $showCreateModal = false;
 
+    public ?int $editingMenuId = null;
+
     // Form attributes
     public string $name = '';
 
-    public int $categoryId = 1;
+    public int|string|null $categoryId = null;
 
     public string $description = '';
 
-    public float $price = 20000;
+    public int|float|string $price = 20000;
 
     public string $tasteProfile = 'Nutty, Bold';
 
-    public string $sweetnessLevel = 'medium';
-
-    public string $caffeineLevel = 'medium';
-
-    public bool $isRecommended = false;
+    public string $image = '';
 
     public ?string $toastMessage = null;
+
+    public function mount(): void
+    {
+        $this->categoryId = Category::orderBy('id')->value('id');
+    }
 
     public function toggleAvailability(int $menuId): void
     {
@@ -57,43 +60,88 @@ class AdminMenu extends Component
 
     public function openCreateModal(): void
     {
-        $this->reset(['name', 'description', 'price', 'tasteProfile']);
-        $firstCategory = Category::first();
-        if ($firstCategory) {
-            $this->categoryId = $firstCategory->id;
+        $this->reset(['editingMenuId', 'name', 'description', 'price', 'tasteProfile', 'image']);
+        $this->categoryId = Category::orderBy('id')->value('id');
+        $this->resetValidation();
+        $this->showCreateModal = true;
+    }
+
+    public function openEditModal(int $menuId): void
+    {
+        $menu = Menu::find($menuId);
+        if (! $menu) {
+            return;
         }
+
+        $this->editingMenuId = $menu->id;
+        $this->name = $menu->name;
+        $this->categoryId = $menu->category_id;
+        $this->description = $menu->description ?? '';
+        $this->price = (int) $menu->price;
+        $this->tasteProfile = implode(', ', $menu->taste_tags);
+        $this->image = $menu->image ?? '';
+        $this->resetValidation();
         $this->showCreateModal = true;
     }
 
     public function closeCreateModal(): void
     {
         $this->showCreateModal = false;
+        $this->editingMenuId = null;
+        $this->resetValidation();
     }
 
     public function saveMenu(): void
     {
         $this->validate([
-            'name' => 'required|min:3|max:100',
-            'categoryId' => 'required|exists:categories,id',
+            'name' => 'required|string|min:3|max:150',
+            'categoryId' => 'required|integer|exists:categories,id',
             'price' => 'required|numeric|min:1000',
             'description' => 'nullable|string',
+            'tasteProfile' => 'nullable|string|max:255',
+            'image' => $this->editingMenuId ? 'nullable|string|max:255' : 'required|string|max:255',
+        ], [
+            'image.required' => 'Gambar menu wajib diisi (URL https://... atau path images/...).',
         ]);
 
-        Menu::create([
-            'category_id' => $this->categoryId,
-            'name' => $this->name,
-            'slug' => Str::slug($this->name).'-'.rand(100, 999),
-            'description' => $this->description,
-            'price' => $this->price,
+        $tasteTags = array_values(array_filter(
+            array_map('trim', explode(',', $this->tasteProfile)),
+            fn (string $tag): bool => $tag !== ''
+        ));
+
+        $payload = [
+            'category_id' => (int) $this->categoryId,
+            'name' => trim($this->name),
+            'description' => trim($this->description) !== '' ? trim($this->description) : null,
+            'price' => (float) $this->price,
+            'taste_profile' => $tasteTags,
+            'image' => trim($this->image) !== '' ? trim($this->image) : null,
+        ];
+
+        if ($this->editingMenuId) {
+            $menu = Menu::find($this->editingMenuId);
+            if (! $menu) {
+                $this->closeCreateModal();
+                $this->triggerToast('Menu tidak ditemukan.');
+
+                return;
+            }
+
+            $menu->update($payload);
+            $this->closeCreateModal();
+            $this->triggerToast("Menu {$menu->name} berhasil diperbarui!");
+
+            return;
+        }
+
+        $menu = Menu::create([
+            ...$payload,
+            'slug' => Str::slug($this->name).'-'.Str::lower(Str::random(4)),
             'is_available' => true,
-            'taste_profile' => $this->tasteProfile,
-            'sweetness_level' => $this->sweetnessLevel,
-            'caffeine_level' => $this->caffeineLevel,
-            'is_recommended' => $this->isRecommended,
         ]);
 
-        $this->showCreateModal = false;
-        $this->triggerToast("Menu {$this->name} berhasil ditambahkan!");
+        $this->closeCreateModal();
+        $this->triggerToast("Menu {$menu->name} berhasil ditambahkan!");
     }
 
     public function deleteMenu(int $menuId): void

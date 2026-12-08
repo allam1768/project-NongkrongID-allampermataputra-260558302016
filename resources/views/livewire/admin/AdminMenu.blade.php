@@ -98,14 +98,23 @@
                                     </button>
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
-                                    <button
-                                        type="button"
-                                        wire:click="deleteMenu({{ $m->id }})"
-                                        wire:confirm="Yakin ingin menghapus menu {{ $m->name }}?"
-                                        class="text-red-500 hover:text-red-700 font-bold text-xs cursor-pointer px-2.5 py-2 sm:p-1"
-                                    >
-                                        Hapus
-                                    </button>
+                                    <div class="inline-flex items-center justify-end gap-2">
+                                        <button
+                                            type="button"
+                                            wire:click="openEditModal({{ $m->id }})"
+                                            class="text-brand-blue hover:text-[#003da1] font-bold text-xs cursor-pointer px-2.5 py-2 sm:p-1"
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            type="button"
+                                            wire:click="deleteMenu({{ $m->id }})"
+                                            wire:confirm="Yakin ingin menghapus menu {{ $m->name }}?"
+                                            class="text-red-500 hover:text-red-700 font-bold text-xs cursor-pointer px-2.5 py-2 sm:p-1"
+                                        >
+                                            Hapus
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

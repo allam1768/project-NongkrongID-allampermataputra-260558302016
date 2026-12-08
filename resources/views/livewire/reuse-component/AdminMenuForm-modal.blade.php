@@ -23,7 +23,9 @@
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div>
                     <span class="text-[11px] font-black text-brand-blue uppercase tracking-wider">Katalog Item</span>
-                    <h3 class="text-base sm:text-lg font-black text-slate-900">Tambah Menu Baru</h3>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">
+                        {{ $editingMenuId ? 'Edit Menu' : 'Tambah Menu Baru' }}
+                    </h3>
                 </div>
                 <button
                     type="button"
@@ -58,6 +60,7 @@
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                             @endforeach
                         </select>
+                        @error('categoryId') <span class="text-red-500 font-bold text-[10px] mt-0.5 block">{{ $message }}</span> @enderror
                     </div>
 
                     <div>
@@ -90,6 +93,36 @@
                         placeholder="Sweet, Nutty, Creamy, Bold"
                         class="w-full h-11 px-3.5 bg-slate-50 border-2 border-slate-200 rounded-xl font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
                     />
+                    @error('tasteProfile') <span class="text-red-500 font-bold text-[10px] mt-0.5 block">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">
+                        URL / Path Gambar
+                        @if (! $editingMenuId)
+                            <span class="text-red-500">*</span>
+                        @endif
+                    </label>
+                    <input
+                        type="text"
+                        wire:model.live.debounce.300ms="image"
+                        placeholder="https://... atau images/menus/nama-menu.jpg"
+                        @if (! $editingMenuId) required @endif
+                        class="w-full h-11 px-3.5 bg-slate-50 border-2 border-slate-200 rounded-xl font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-blue focus:bg-white transition-all"
+                    />
+                    @error('image') <span class="text-red-500 font-bold text-[10px] mt-0.5 block">{{ $message }}</span> @enderror
+
+                    @if (trim($image) !== '')
+                        @php
+                            $previewSrc = (str_starts_with(trim($image), 'http://') || str_starts_with(trim($image), 'https://'))
+                                ? trim($image)
+                                : asset(trim($image));
+                        @endphp
+                        <div class="mt-2 flex items-center gap-2.5 p-2 bg-slate-50 border border-slate-200 rounded-xl">
+                            <img src="{{ $previewSrc }}" alt="Preview" class="w-12 h-12 rounded-lg object-cover border border-slate-200 bg-white shrink-0" />
+                            <span class="text-[11px] font-medium text-slate-500 truncate">{{ trim($image) }}</span>
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -104,9 +137,14 @@
                 <button
                     type="button"
                     wire:click="saveMenu"
-                    class="w-full sm:flex-1 h-11 bg-brand-blue hover:bg-[#003da1] text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-xs"
+                    wire:loading.attr="disabled"
+                    wire:target="saveMenu"
+                    class="w-full sm:flex-1 h-11 bg-brand-blue hover:bg-[#003da1] disabled:opacity-60 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-xs"
                 >
-                    Simpan Menu
+                    <span wire:loading.remove wire:target="saveMenu">
+                        {{ $editingMenuId ? 'Simpan Perubahan' : 'Simpan Menu' }}
+                    </span>
+                    <span wire:loading wire:target="saveMenu">Menyimpan...</span>
                 </button>
             </div>
         </div>
